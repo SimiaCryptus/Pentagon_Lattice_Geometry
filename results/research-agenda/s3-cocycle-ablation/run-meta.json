@@ -1,0 +1,59 @@
+{
+  "runId": "s3-cocycle-ablation",
+  "subcommand": "sweep",
+  "name": "s3-cocycle-ablation",
+  "gitSha": "ff358e5",
+  "gitDirty": true,
+  "timestamp": "2026-12-02T00:21:25.817Z",
+  "nodeVersion": "v22.23.4",
+  "command": "/home/andrew/.nvm/versions/node/v22.23.4/bin/node /home/andrew/code/Math/quadratics/pentagon/tools/cli.mjs sweep --config /home/andrew/code/Math/quadratics/pentagon/results/research-agenda/configs/s3-cocycle-ablation.json --concurrency 8 --out /home/andrew/code/Math/quadratics/pentagon/results/research-agenda/s3-cocycle-ablation --quiet",
+  "config": {
+    "name": "s3-cocycle-ablation",
+    "engine": "exact",
+    "grid": {
+      "n": [
+        4,
+        5,
+        8,
+        10,
+        12
+      ],
+      "radius": [
+        4,
+        5
+      ],
+      "tauMode": [
+        "z2",
+        "none",
+        "cap",
+        "kmodn",
+        "signed3"
+      ]
+    },
+    "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205
+    ],
+    "fixed": {
+      "walks": 1500,
+      "walkSteps": 120,
+      "eigMaxN": 600,
+      "kpmMoments": 192,
+      "kpmSamples": 20,
+      "maxPairs": 0
+    },
+    "modules": [
+      "bfs",
+      "spectral",
+      "kpm",
+      "randomWalk",
+      "holonomy"
+    ]
+  },
+  "wallTimeMs": 16996,
+  "jobsTotal": 250,
+  "jobsSucceeded": 250
+}

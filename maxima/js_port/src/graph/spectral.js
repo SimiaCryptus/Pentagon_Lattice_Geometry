@@ -120,8 +120,10 @@ export function kpmDensityAt(x, mu) {
 
 export function runKpm(cluster, { moments = 128, samples = 16, rng, degreeMean, degreeMax }) {
   const nbrs = cluster.nbrs;
-  const a = degreeMean;
-  const b = degreeMax + 1;
+  // Safe spectral rescaling: spec(L) lies in [0, 2*degreeMax], so
+  // a = b = degreeMax + 0.5 maps [0, 2*degreeMax] strictly inside (-1, 1).
+  const a = degreeMax + 0.5;
+  const b = degreeMax + 0.5;
   const mu = kpmMoments(nbrs, { moments, samples, a, b, rng });
 
   const dosSamples = [];

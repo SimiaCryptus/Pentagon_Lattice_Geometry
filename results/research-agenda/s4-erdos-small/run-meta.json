@@ -1,0 +1,51 @@
+{
+  "runId": "s4-erdos-small",
+  "subcommand": "sweep",
+  "name": "s4-erdos-small",
+  "gitSha": "ff358e5",
+  "gitDirty": true,
+  "timestamp": "2026-12-02T00:21:27.910Z",
+  "nodeVersion": "v22.23.4",
+  "command": "/home/andrew/.nvm/versions/node/v22.23.4/bin/node /home/andrew/code/Math/quadratics/pentagon/tools/cli.mjs sweep --config /home/andrew/code/Math/quadratics/pentagon/results/research-agenda/configs/s4-erdos-small.json --concurrency 8 --out /home/andrew/code/Math/quadratics/pentagon/results/research-agenda/s4-erdos-small --quiet",
+  "config": {
+    "name": "s4-erdos-small",
+    "engine": "exact",
+    "grid": {
+      "n": [
+        4,
+        5,
+        6
+      ],
+      "radius": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "tauMode": [
+        "z2"
+      ]
+    },
+    "seeds": [
+      301
+    ],
+    "fixed": {
+      "walks": 0,
+      "walkSteps": 0,
+      "eigMaxN": 0,
+      "kpmMoments": 0,
+      "kpmSamples": 0,
+      "maxPairs": 0
+    },
+    "modules": [
+      "bfs",
+      "erdos"
+    ]
+  },
+  "wallTimeMs": 1944,
+  "jobsTotal": 21,
+  "jobsSucceeded": 21
+}

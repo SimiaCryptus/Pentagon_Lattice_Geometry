@@ -1,0 +1,54 @@
+{
+  "runId": "s2-convergence-large",
+  "subcommand": "sweep",
+  "name": "s2-convergence-large",
+  "gitSha": "ff358e5",
+  "gitDirty": true,
+  "timestamp": "2026-12-02T00:21:08.700Z",
+  "nodeVersion": "v22.23.4",
+  "command": "/home/andrew/.nvm/versions/node/v22.23.4/bin/node /home/andrew/code/Math/quadratics/pentagon/tools/cli.mjs sweep --config /home/andrew/code/Math/quadratics/pentagon/results/research-agenda/configs/s2-convergence-large.json --concurrency 8 --out /home/andrew/code/Math/quadratics/pentagon/results/research-agenda/s2-convergence-large --quiet",
+  "config": {
+    "name": "s2-convergence-large",
+    "engine": "exact",
+    "grid": {
+      "n": [
+        7,
+        8,
+        10,
+        12
+      ],
+      "radius": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "tauMode": [
+        "z2"
+      ]
+    },
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "fixed": {
+      "walks": 600,
+      "walkSteps": 80,
+      "eigMaxN": 400,
+      "kpmMoments": 160,
+      "kpmSamples": 16,
+      "maxPairs": 0
+    },
+    "modules": [
+      "bfs",
+      "kpm",
+      "randomWalk"
+    ]
+  },
+  "wallTimeMs": 1792,
+  "jobsTotal": 72,
+  "jobsSucceeded": 72
+}

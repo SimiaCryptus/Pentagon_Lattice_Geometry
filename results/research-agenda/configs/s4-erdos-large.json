@@ -1,0 +1,34 @@
+{
+  "name": "s4-erdos-large",
+  "engine": "exact",
+  "grid": {
+    "n": [
+      8,
+      12
+    ],
+    "radius": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "tauMode": [
+      "z2"
+    ]
+  },
+  "seeds": [
+    301
+  ],
+  "fixed": {
+    "walks": 0,
+    "walkSteps": 0,
+    "eigMaxN": 0,
+    "kpmMoments": 0,
+    "kpmSamples": 0,
+    "maxPairs": 0
+  },
+  "modules": [
+    "bfs",
+    "erdos"
+  ]
+}

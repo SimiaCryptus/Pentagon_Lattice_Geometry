@@ -1,0 +1,18 @@
+{
+  "name": "pentagon-convergence-pilot",
+  "engine": "exact",
+  "grid": {
+    "n": [4, 5, 6, 8],
+    "radius": [3, 4],
+    "tauMode": ["z2", "none"]
+  },
+  "seeds": [101, 102],
+  "fixed": {
+    "walks": 500,
+    "walkSteps": 40,
+    "kpmMoments": 128,
+    "kpmSamples": 16,
+    "maxPairs": 20000
+  },
+  "modules": ["bfs", "spectral", "kpm", "randomWalk", "holonomy", "erdos"]
+}

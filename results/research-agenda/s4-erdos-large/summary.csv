@@ -1,0 +1,9 @@
+jobId,engine,mode,n,radius,tauMode,seed,N,distinctCentroids,edges,degreeMean,degreeMax,bipartiteViolations,vortexFraction,vertexLoopLength,vertexLoopTrivial,bfsMaxRadius,dEffInterior,dEffUpper,dEffAll,dEffLocal,distinctDistances,distancePairsEvaluated,distancePairsCapped,wallTimeMs
+0,exact,ngon,8,2,z2,2367409428,41,41,64,3.121951,8,0,1,8,true,2,0,0,2.187627,,28,820,false,10
+1,exact,ngon,8,3,z2,1886688094,129,129,264,4.093023,8,0,1,8,true,3,2.187627,2.187627,2.398183,2.187627,95,8256,false,34
+2,exact,ngon,8,4,z2,404658236,321,321,768,4.785047,8,0,1,8,true,4,2.398183,2.826977,2.55591,2.826977,241,51360,false,151
+3,exact,ngon,8,5,z2,2910598724,681,681,1800,5.286344,8,0,1,8,true,5,2.55591,2.959564,2.679065,3.168876,514,231540,false,570
+4,exact,ngon,12,2,z2,1896380558,85,73,144,3.388235,12,0,1,12,true,2,0,0,2.708951,,37,3558,false,24
+5,exact,ngon,12,3,z2,3343831095,326,253,876,5.374233,12,0,1,12,true,3,2.708951,2.708951,2.908645,2.708951,132,52902,false,147
+6,exact,ngon,12,4,z2,3407336581,914,661,3036,6.643326,12,0,1,12,true,4,2.908645,3.315319,3.049443,3.315319,339,416988,false,1004
+7,exact,ngon,12,5,z2,3718495764,2102,1441,7932,7.547098,12,0,1,12,true,5,3.049443,3.419352,3.155375,3.583585,743,2207490,false,4163

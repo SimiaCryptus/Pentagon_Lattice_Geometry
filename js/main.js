@@ -256,7 +256,8 @@ function rebuild() {
   if (cfg.mode === 'sierpinski') {
     lattice = buildSierpinski(cfg.depth);
   } else if (cfg.mode === 'pinwheel') {
-    const radius = Math.max(0, Math.min(8, parseInt(els.radius.value, 10) || 3));
+    const parsedR = parseInt(els.radius.value, 10);
+    const radius = Math.max(0, Math.min(12, Number.isFinite(parsedR) ? parsedR : 3));
     lattice = buildPinwheel({
       radius,
       a: cfg.a,
@@ -265,7 +266,8 @@ function rebuild() {
       hypotenuseSheets: cfg.hypotenuseSheets,
     });
   } else {
-    const radius = Math.max(0, Math.min(8, parseInt(els.radius.value, 10) || 3));
+    const parsedR = parseInt(els.radius.value, 10);
+    const radius = Math.max(0, Math.min(12, Number.isFinite(parsedR) ? parsedR : 3));
     const groupOrder = groupOrderFromSel();
     lattice = buildNgonLattice({ n: cfg.n, radius, groupOrder });
   }
@@ -668,3 +670,28 @@ window.addEventListener('keydown', (e) => {
 // initial build
 rebuild();
 initDocs();
+
+// Non-invasive automation/verification hook (used by Playwright harness)
+window.__PENTAGON_LAB__ = {
+  getState: () => ({ lattice, ca, currentTileIdx, options: view.options }),
+  rebuild,
+  stepCA: (k = 1) => {
+    if (!ca) return;
+    caPlayPause(false);
+    for (let i = 0; i < k; i++) ca.step();
+    ensureCAOverlayOn();
+    view.draw();
+    updateCAStats();
+  },
+  seedRandom: (density = 0.3, seed = 20250101) => {
+    if (!ca) return;
+    ca.randomize(density, seed);
+    ensureCAOverlayOn();
+    view.draw();
+    updateCAStats();
+  },
+  setView: (opts = {}) => {
+    Object.assign(view.options, opts);
+    view.draw();
+  },
+};

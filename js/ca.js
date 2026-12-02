@@ -28,9 +28,9 @@ export const RULE_FAMILIES = ['life', 'parity', 'cyclic', 'majority'];
 //   - "xor":        binary; next state = XOR of all neighbor states.
 export const ALL_RULE_FAMILIES = [...RULE_FAMILIES, 'threshold', 'diffusion', 'sheetflow', 'xor'];
 
-// Parse a "B/S" string like "B3/S23" into two Sets. For pentagons the
-// counts live in {0,1,2,3,4,5}.
-export function parseLifeRule(str) {
+// Parse a "B/S" string like "B3/S23" into two Sets. Supports digits 0..9
+// (covering triangles through nonagons and beyond).
+export function parseLifeRule(str, maxDegree = 24) {
   const birth = new Set();
   const survive = new Set();
   if (!str) return { birth, survive };
@@ -38,11 +38,11 @@ export function parseLifeRule(str) {
   if (!m) return { birth, survive };
   for (const ch of m[1]) {
     const n = parseInt(ch, 10);
-    if (n >= 0 && n <= 5) birth.add(n);
+    if (n >= 0 && n <= maxDegree) birth.add(n);
   }
   for (const ch of m[2]) {
     const n = parseInt(ch, 10);
-    if (n >= 0 && n <= 5) survive.add(n);
+    if (n >= 0 && n <= maxDegree) survive.add(n);
   }
   return { birth, survive };
 }
@@ -100,11 +100,14 @@ export class CA {
   randomize(density = 0.3, seed = null) {
     let rand = Math.random;
     if (seed !== null) {
-      // simple LCG for reproducibility
-      let s = seed | 0 || 1;
+      // Mulberry32 deterministic PRNG (matches maxima/js_port/src/util/rng.js)
+      let a = seed >>> 0;
       rand = () => {
-        s = (s * 1664525 + 1013904223) | 0;
-        return ((s >>> 0) % 1000000) / 1000000;
+        a = (a + 0x6d2b79f5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
     }
     for (let i = 0; i < this.state.length; i++) {

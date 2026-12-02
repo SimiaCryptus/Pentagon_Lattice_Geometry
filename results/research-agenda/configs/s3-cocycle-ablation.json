@@ -1,0 +1,46 @@
+{
+  "name": "s3-cocycle-ablation",
+  "engine": "exact",
+  "grid": {
+    "n": [
+      4,
+      5,
+      8,
+      10,
+      12
+    ],
+    "radius": [
+      4,
+      5
+    ],
+    "tauMode": [
+      "z2",
+      "none",
+      "cap",
+      "kmodn",
+      "signed3"
+    ]
+  },
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "fixed": {
+    "walks": 1500,
+    "walkSteps": 120,
+    "eigMaxN": 600,
+    "kpmMoments": 192,
+    "kpmSamples": 20,
+    "maxPairs": 0
+  },
+  "modules": [
+    "bfs",
+    "spectral",
+    "kpm",
+    "randomWalk",
+    "holonomy"
+  ]
+}

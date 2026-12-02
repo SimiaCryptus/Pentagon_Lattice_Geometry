@@ -1,0 +1,46 @@
+{
+  "runId": "s6-parity-web",
+  "subcommand": "sweep",
+  "name": "s6-parity-web",
+  "gitSha": "ff358e5",
+  "gitDirty": true,
+  "timestamp": "2026-12-02T00:21:34.794Z",
+  "nodeVersion": "v22.23.4",
+  "command": "/home/andrew/.nvm/versions/node/v22.23.4/bin/node /home/andrew/code/Math/quadratics/pentagon/tools/cli.mjs sweep --config /home/andrew/code/Math/quadratics/pentagon/results/research-agenda/configs/s6-parity-web.json --concurrency 8 --out /home/andrew/code/Math/quadratics/pentagon/results/research-agenda/s6-parity-web --quiet",
+  "config": {
+    "name": "s6-parity-web",
+    "engine": "web",
+    "grid": {
+      "n": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12
+      ],
+      "radius": [
+        2,
+        3,
+        4
+      ]
+    },
+    "seeds": [
+      501
+    ],
+    "fixed": {
+      "walks": 0,
+      "kpmMoments": 0,
+      "eigMaxN": 0,
+      "sampleEvery": 0
+    },
+    "modules": [
+      "bfs"
+    ]
+  },
+  "wallTimeMs": 1467,
+  "jobsTotal": 24,
+  "jobsSucceeded": 24
+}

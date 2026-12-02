@@ -1,0 +1,49 @@
+{
+  "name": "s5-ca-sheetflow",
+  "engine": "exact",
+  "grid": {
+    "n": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12
+    ],
+    "caDensity": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ]
+  },
+  "seeds": [
+    401,
+    402,
+    403,
+    404,
+    405
+  ],
+  "fixed": {
+    "radius": 4,
+    "tauMode": "z2",
+    "caFamily": "sheetflow",
+    "caStates": 4,
+    "caSeedShape": "random",
+    "steps": 80,
+    "sampleEvery": 0,
+    "walks": 0,
+    "kpmMoments": 0,
+    "eigMaxN": 0
+  },
+  "modules": [
+    "ca"
+  ]
+}
