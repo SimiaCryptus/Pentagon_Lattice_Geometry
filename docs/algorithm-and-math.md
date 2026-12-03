@@ -29,35 +29,35 @@ flowchart LR
 
 ### 2.1 Web Lab Parameters (`index.html`, `js/main.js`, `js/ngon.js`, `js/ca.js`)
 
-| Symbol | Code Identifier & Source | Domain / Units | Default | UI Bounds | Interpretation |
-| --- | --- | --- | --- | --- | --- |
-| $n$ | `n` (`js/ngon.js:buildNgonLattice`, `#polyType` / `#customN`) | $\mathbb{Z} \cap [3, 24]$ | `5` | Presets $\{3,4,5,6,7,8,10,12\}$, custom $3\text{--}24$ | Number of sides of the regular polygon |
-| $R_{\mathrm{BFS}}$ | `radius` (`js/ngon.js:buildNgonLattice`, `#radius`) | $\mathbb{Z}_{\ge 0}$ (hops) | `3` | HTML `0..12`, clamped in `js/main.js` to `0..8` | Maximum BFS hop depth from the origin tile |
-| $D_{\mathrm{IFS}}$ | `depth` (`js/ngon.js:buildSierpinski`, `#sierpinskiDepth`) | $\mathbb{Z}_{\ge 1}$ | `4` | `1..7` | Recursion depth of the Sierpiński triangle tree |
-| $a, b, c$ | `a, b, c` (`js/ngon.js:buildPinwheel`, `#pinwheelA/B/C`) | $\mathbb{R}_{>0}$ | `2, 1, 1` | `0.5..6`, step `0.5` | Pinwheel blade rectangle ($a \times b$) and right-triangle leg ($c$) |
-| $h_{\mathrm{sh}}$ | `hypotenuseSheets` (`js/ngon.js:buildPinwheel`, `#pinwheelHypSheets`) | Boolean | `false` | Checkbox | Assigns visual $\Delta s = 1$ to inactive hypotenuse edge 3 |
-| $\lvert G \rvert$ | `groupOrder` / `effectiveGroupOrder` (`js/ngon.js:buildNgonLattice`) | $\{1, 2\}$ | `2` (odd $n$), `1` (even $n$) | Fixed (`Z2` only) | Fiber order of the orientation cover (forced by `sheet_fix.md`) |
-| $\sigma$ | `tile.sigma` (`js/ngon.js`, `js/geometry.js`) | $\{0, 1\}$ | `0` at origin | — | Reflection/orientation bit ($\uparrow$ for $0$, $\downarrow$ for $1$) |
-| $o$ | `tile.orient` (`js/ngon.js`, `js/geometry.js`) | $\mathbb{Z}_n$ | `0` at origin | — | Vertex-labeling frame index (rotates vertex 0 by $o \cdot 2\pi/n$) |
-| $s$ | `tile.sheet` (`js/ngon.js`) | $\mathbb{Z}_{\lvert G \rvert}$ | `0` at origin | — | Sheet coordinate; $s = \sigma \bmod \lvert G \rvert$ in the $\mathbb{Z}_2$ cover |
-| $q$ | `ca.numStates` (`js/ca.js:CA`, `#caNumStates`) | $\mathbb{Z} \cap [2, 16]$ | `2` | `2..16` | Number of discrete CA states per tile |
-| $\mathcal{F}_{\mathrm{CA}}$ | `ca.family` (`js/ca.js:CA`, `#caFamily`) | 8-element enum | `'life'` | `life`, `parity`, `cyclic`, `majority`, `threshold`, `diffusion`, `sheetflow`, `xor` | Cellular automaton transition rule family |
-| $(B, S)$ | `ca.lifeRule` (`js/ca.js:parseLifeRule`, `#caLifeRule`) | $B, S \subseteq \{0,\dots,5\}$ | `B2/S23` | Text input + 18 presets | Birth and survival neighbor-count sets for `life` family |
-| $\theta_{\mathrm{cyc}}$ | `ca.cyclicThreshold` (`js/ca.js:CA`, `#caThreshold`) | $\mathbb{Z} \cap [1, 5]$ | `1` | `1..5` | Minimum neighbors in state $(s_i + 1) \bmod q$ for `cyclic` advance |
-| $\theta_{\mathrm{thr}}$ | `ca.threshold` (`js/ca.js:CA`) | $\mathbb{Z} \cap [0, 5]$ | `2` | Not exposed in UI | Minimum live neighbors for `threshold` rule |
-| $\rho_0$ | `density` (`js/ca.js:randomize`, `#caDensity`) | $[0, 1]$ | `0.30` | `0..100` (%) | Initial probability of non-zero state in random CA fill |
-| $f_{\mathrm{CA}}$ | `caStepsPerSec` (`js/main.js`, `#caSpeed`) | $\mathbb{Z} \cap [1, 60]$ Hz | `8` | `1..60` | Target CA animation rate in `requestAnimationFrame` loop |
+| Symbol                      | Code Identifier & Source                                              | Domain / Units                 | Default                       | UI Bounds                                                                            | Interpretation                                                                   |
+| --------------------------- | --------------------------------------------------------------------- | ------------------------------ | ----------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| $n$                         | `n` (`js/ngon.js:buildNgonLattice`, `#polyType` / `#customN`)         | $\mathbb{Z} \cap [3, 24]$      | `5`                           | Presets $\{3,4,5,6,7,8,10,12\}$, custom $3\text{--}24$                               | Number of sides of the regular polygon                                           |
+| $R_{\mathrm{BFS}}$          | `radius` (`js/ngon.js:buildNgonLattice`, `#radius`)                   | $\mathbb{Z}_{\ge 0}$ (hops)    | `3`                           | HTML `0..12`, clamped in `js/main.js` to `0..8`                                      | Maximum BFS hop depth from the origin tile                                       |
+| $D_{\mathrm{IFS}}$          | `depth` (`js/ngon.js:buildSierpinski`, `#sierpinskiDepth`)            | $\mathbb{Z}_{\ge 1}$           | `4`                           | `1..7`                                                                               | Recursion depth of the Sierpiński triangle tree                                  |
+| $a, b, c$                   | `a, b, c` (`js/ngon.js:buildPinwheel`, `#pinwheelA/B/C`)              | $\mathbb{R}_{>0}$              | `2, 1, 1`                     | `0.5..6`, step `0.5`                                                                 | Pinwheel blade rectangle ($a \times b$) and right-triangle leg ($c$)             |
+| $h_{\mathrm{sh}}$           | `hypotenuseSheets` (`js/ngon.js:buildPinwheel`, `#pinwheelHypSheets`) | Boolean                        | `false`                       | Checkbox                                                                             | Assigns visual $\Delta s = 1$ to inactive hypotenuse edge 3                      |
+| $\lvert G \rvert$           | `groupOrder` / `effectiveGroupOrder` (`js/ngon.js:buildNgonLattice`)  | $\{1, 2\}$                     | `2` (odd $n$), `1` (even $n$) | Fixed (`Z2` only)                                                                    | Fiber order of the orientation cover (forced by `sheet_fix.md`)                  |
+| $\sigma$                    | `tile.sigma` (`js/ngon.js`, `js/geometry.js`)                         | $\{0, 1\}$                     | `0` at origin                 | —                                                                                    | Reflection/orientation bit ($\uparrow$ for $0$, $\downarrow$ for $1$)            |
+| $o$                         | `tile.orient` (`js/ngon.js`, `js/geometry.js`)                        | $\mathbb{Z}_n$                 | `0` at origin                 | —                                                                                    | Vertex-labeling frame index (rotates vertex 0 by $o \cdot 2\pi/n$)               |
+| $s$                         | `tile.sheet` (`js/ngon.js`)                                           | $\mathbb{Z}_{\lvert G \rvert}$ | `0` at origin                 | —                                                                                    | Sheet coordinate; $s = \sigma \bmod \lvert G \rvert$ in the $\mathbb{Z}_2$ cover |
+| $q$                         | `ca.numStates` (`js/ca.js:CA`, `#caNumStates`)                        | $\mathbb{Z} \cap [2, 16]$      | `2`                           | `2..16`                                                                              | Number of discrete CA states per tile                                            |
+| $\mathcal{F}_{\mathrm{CA}}$ | `ca.family` (`js/ca.js:CA`, `#caFamily`)                              | 8-element enum                 | `'life'`                      | `life`, `parity`, `cyclic`, `majority`, `threshold`, `diffusion`, `sheetflow`, `xor` | Cellular automaton transition rule family                                        |
+| $(B, S)$                    | `ca.lifeRule` (`js/ca.js:parseLifeRule`, `#caLifeRule`)               | $B, S \subseteq \{0,\dots,5\}$ | `B2/S23`                      | Text input + 18 presets                                                              | Birth and survival neighbor-count sets for `life` family                         |
+| $\theta_{\mathrm{cyc}}$     | `ca.cyclicThreshold` (`js/ca.js:CA`, `#caThreshold`)                  | $\mathbb{Z} \cap [1, 5]$       | `1`                           | `1..5`                                                                               | Minimum neighbors in state $(s_i + 1) \bmod q$ for `cyclic` advance              |
+| $\theta_{\mathrm{thr}}$     | `ca.threshold` (`js/ca.js:CA`)                                        | $\mathbb{Z} \cap [0, 5]$       | `2`                           | Not exposed in UI                                                                    | Minimum live neighbors for `threshold` rule                                      |
+| $\rho_0$                    | `density` (`js/ca.js:randomize`, `#caDensity`)                        | $[0, 1]$                       | `0.30`                        | `0..100` (%)                                                                         | Initial probability of non-zero state in random CA fill                          |
+| $f_{\mathrm{CA}}$           | `caStepsPerSec` (`js/main.js`, `#caSpeed`)                            | $\mathbb{Z} \cap [1, 60]$ Hz   | `8`                           | `1..60`                                                                              | Target CA animation rate in `requestAnimationFrame` loop                         |
 
 ### 2.2 Exact Analysis Suite Parameters (`maxima/js_port/src/`)
 
-| Symbol | Code Identifier & Source | Domain | Default (`small` preset) | Interpretation |
-| --- | --- | --- | --- | --- |
-| $\zeta_n$ | `CycRing(n)` (`math/cyclotomic.js`) | Primitive $n$-th root of unity $e^{2\pi i/n}$ | $n = 5$ | Generator of exact cyclotomic ring $\mathbb{Z}[\zeta_n]$ of rank $\varphi(n)$ |
-| $\tau$ | `tauMode` (`graph/lattice.js:makeTau`) | `z2`, `none`, `every3`, `signed3`, `everyn`, `signedn`, `kmodn`, `cap` | `'z2'` | Sheet-shift cocycle / rule across edges |
-| $\tau_{\mathrm{cap}}$ | `capThreshold` (`graph/lattice.js:inAcceptanceWindow`) | $\mathbb{R}$ | `0.3` | Acceptance-window threshold for `cap` mode |
-| $M_{\mathrm{w}}, T$ | `walks`, `steps` (`dynamics/randomWalk.js:walkStatistics`) | $\mathbb{Z}_{>0}$ | `200`, `20` | Number of random walks and walk length |
-| $M_{\mathrm{KPM}}, R_{\mathrm{KPM}}$ | `moments`, `samples` (`graph/spectral.js:runKpm`) | $\mathbb{Z}_{>0}$ | `96`, `12` | Chebyshev expansion order and Hutchinson probe count |
-| $\mathrm{seed}$ | `makeRng(seed)` (`util/rng.js`) | `uint32` | `20250101` | Deterministic Mulberry32 PRNG seed |
+| Symbol                               | Code Identifier & Source                                   | Domain                                                                 | Default (`small` preset) | Interpretation                                                                |
+| ------------------------------------ | ---------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------------- |
+| $\zeta_n$                            | `CycRing(n)` (`math/cyclotomic.js`)                        | Primitive $n$-th root of unity $e^{2\pi i/n}$                          | $n = 5$                  | Generator of exact cyclotomic ring $\mathbb{Z}[\zeta_n]$ of rank $\varphi(n)$ |
+| $\tau$                               | `tauMode` (`graph/lattice.js:makeTau`)                     | `z2`, `none`, `every3`, `signed3`, `everyn`, `signedn`, `kmodn`, `cap` | `'z2'`                   | Sheet-shift cocycle / rule across edges                                       |
+| $\tau_{\mathrm{cap}}$                | `capThreshold` (`graph/lattice.js:inAcceptanceWindow`)     | $\mathbb{R}$                                                           | `0.3`                    | Acceptance-window threshold for `cap` mode                                    |
+| $M_{\mathrm{w}}, T$                  | `walks`, `steps` (`dynamics/randomWalk.js:walkStatistics`) | $\mathbb{Z}_{>0}$                                                      | `200`, `20`              | Number of random walks and walk length                                        |
+| $M_{\mathrm{KPM}}, R_{\mathrm{KPM}}$ | `moments`, `samples` (`graph/spectral.js:runKpm`)          | $\mathbb{Z}_{>0}$                                                      | `96`, `12`               | Chebyshev expansion order and Hutchinson probe count                          |
+| $\mathrm{seed}$                      | `makeRng(seed)` (`util/rng.js`)                            | `uint32`                                                               | `20250101`               | Deterministic Mulberry32 PRNG seed                                            |
 
 ---
 
@@ -83,10 +83,13 @@ Two distinct exact algebraic encodings exist in the repository:
 
 1. **Nested-Radical Field $\mathbb{Q}(\sqrt{5}, S)$ (`js/field.js`, `js/geometry.js` — pentagon only, currently unused by `js/main.js`):**
    Elements are 4-tuples $(a, b, c, d) \in \mathbb{Q}^4$ representing $a + b\sqrt{5} + c S + d S\sqrt{5}$, where $S = \sqrt{10 + 2\sqrt{5}} = 4\sin 72^\circ$, with multiplication relations:
+
    $$
    (\sqrt{5})^2 = 5, \qquad S^2 = 10 + 2\sqrt{5}, \qquad S^2\sqrt{5} = 10 + 10\sqrt{5}, \qquad (S\sqrt{5})^2 = 50 + 10\sqrt{5}.
    $$
+
    Using the identity $S\sqrt{10 - 2\sqrt{5}} = 4\sqrt{5}$, the unit-edge circumradius and $72^\circ$ rotation matrix entries lie exactly in this 4D $\mathbb{Q}$-algebra:
+
    $$
    R_5 = \frac{S\sqrt{5}}{10} = \left(0, 0, 0, \tfrac{1}{10}\right), \qquad \cos 72^\circ = \left(-\tfrac{1}{4}, \tfrac{1}{4}, 0, 0\right), \qquad \sin 72^\circ = \left(0, 0, \tfrac{1}{4}, 0\right).
    $$
@@ -151,16 +154,16 @@ Under the normative $\mathbb{Z}_2$ orientation cover (`docs/sheet_fix.md`, `js/n
 
 Let $G = (V, E)$ be the constructed lattice graph with $N = |V|$ tiles, neighbor list $\mathcal{N}(i) = \{j \in V : (i, j) \in E\}$ (excluding `null` boundary slots), and discrete state vector $x^{(t)} \in \{0, \dots, q-1\}^N$. Synchronous double-buffered updates $x^{(t+1)} = F(x^{(t)})$ implement 8 rule families:
 
-| Family | Update Equation $x_i^{(t+1)}$ | Notes |
-| --- | --- | --- |
-| `life` | $\mathbf{1}\!\left[x_i^{(t)} \ne 0 \land c_i \in S\right] + \mathbf{1}\!\left[x_i^{(t)} = 0 \land c_i \in B\right]$, $c_i = \sum_{j \in \mathcal{N}(i)} \mathbf{1}[x_j^{(t)} \ne 0]$ | Binary output; `parseLifeRule` restricts $B, S \subseteq \{0,\dots,5\}$ |
-| `parity` | $\left(\sum_{j \in \mathcal{N}(i)} x_j^{(t)}\right) \bmod q$ | Linear over $\mathbb{Z}_q$ |
-| `cyclic` | $(x_i^{(t)} + 1) \bmod q$ if $\left\lvert\{j \in \mathcal{N}(i) : x_j^{(t)} = (x_i^{(t)} + 1)\bmod q\}\right\rvert \ge \theta_{\mathrm{cyc}}$, else $x_i^{(t)}$ | Greenberg–Hastings excitable medium |
-| `majority` | $\arg\max_{v \in \mathbb{Z}_q} \left(\mathbf{1}[x_i^{(t)} = v] + \sum_{j \in \mathcal{N}(i)} \mathbf{1}[x_j^{(t)} = v]\right)$ | Ties broken in favor of $x_i^{(t)}$ |
-| `threshold` | $\mathbf{1}\!\left[\sum_{j \in \mathcal{N}(i)} \mathbf{1}[x_j^{(t)} \ne 0] \ge \theta_{\mathrm{thr}}\right]$ | Binary threshold activation |
-| `diffusion` | $\mathrm{round}\!\left(\frac{x_i^{(t)} + \sum_{j \in \mathcal{N}(i)} x_j^{(t)}}{1 + \lvert\mathcal{N}(i)\rvert}\right) \bmod q$ | Discrete integer averaging |
-| `sheetflow` | $\left(x_i^{(t)} + \sum_{j \in \mathcal{N}(i),\, x_j^{(t)} \ne 0} s_j\right) \bmod q$ | Couples state directly to neighbor sheet index $s_j$ |
-| `xor` | $\left(\bigoplus_{j \in \mathcal{N}(i)} x_j^{(t)}\right) \bmod q$ | Bitwise XOR over neighbors |
+| Family      | Update Equation $x_i^{(t+1)}$                                                                                                                                                        | Notes                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `life`      | $\mathbf{1}\!\left[x_i^{(t)} \ne 0 \land c_i \in S\right] + \mathbf{1}\!\left[x_i^{(t)} = 0 \land c_i \in B\right]$, $c_i = \sum_{j \in \mathcal{N}(i)} \mathbf{1}[x_j^{(t)} \ne 0]$ | Binary output; `parseLifeRule` restricts $B, S \subseteq \{0,\dots,5\}$ |
+| `parity`    | $\left(\sum_{j \in \mathcal{N}(i)} x_j^{(t)}\right) \bmod q$                                                                                                                         | Linear over $\mathbb{Z}_q$                                              |
+| `cyclic`    | $(x_i^{(t)} + 1) \bmod q$ if $\left\lvert\{j \in \mathcal{N}(i) : x_j^{(t)} = (x_i^{(t)} + 1)\bmod q\}\right\rvert \ge \theta_{\mathrm{cyc}}$, else $x_i^{(t)}$                      | Greenberg–Hastings excitable medium                                     |
+| `majority`  | $\arg\max_{v \in \mathbb{Z}_q} \left(\mathbf{1}[x_i^{(t)} = v] + \sum_{j \in \mathcal{N}(i)} \mathbf{1}[x_j^{(t)} = v]\right)$                                                       | Ties broken in favor of $x_i^{(t)}$                                     |
+| `threshold` | $\mathbf{1}\!\left[\sum_{j \in \mathcal{N}(i)} \mathbf{1}[x_j^{(t)} \ne 0] \ge \theta_{\mathrm{thr}}\right]$                                                                         | Binary threshold activation                                             |
+| `diffusion` | $\mathrm{round}\!\left(\frac{x_i^{(t)} + \sum_{j \in \mathcal{N}(i)} x_j^{(t)}}{1 + \lvert\mathcal{N}(i)\rvert}\right) \bmod q$                                                      | Discrete integer averaging                                              |
+| `sheetflow` | $\left(x_i^{(t)} + \sum_{j \in \mathcal{N}(i),\, x_j^{(t)} \ne 0} s_j\right) \bmod q$                                                                                                | Couples state directly to neighbor sheet index $s_j$                    |
+| `xor`       | $\left(\bigoplus_{j \in \mathcal{N}(i)} x_j^{(t)}\right) \bmod q$                                                                                                                    | Bitwise XOR over neighbors                                              |
 
 ### 3.6 Derived Observables & Dimensional Estimators (`maxima/js_port/src/`)
 
@@ -273,17 +276,17 @@ Output: cluster { n, ring, cells, nbrs, originId, N, ... }
 
 Let $N$ be the number of tiles/cells in the cluster of BFS depth $R$ for a regular $n$-gon, and $E \le \frac{n}{2} N$ the number of undirected edges. Note that in the non-reconnective/hyperbolic-like regime ($n = 5, 7, 9, \dots$ at small depth before cycles close), $N(R)$ grows near-exponentially: $N(R) \lesssim 1 + n \frac{(n-1)^R - 1}{n-2}$.
 
-| Component | Time Complexity | Space Complexity | Source |
-| --- | --- | --- | --- |
-| Web Lab `buildNgonLattice` | $O(N \cdot n^3)$ (due to $O(n^2)$ midpoint search $\times$ $O(n)$ `ngonVertices` inside `ngonNeighbour`) | $O(N \cdot n)$ | `js/ngon.js` |
-| Exact `buildCluster` | $O(N \cdot n \cdot \varphi(n))$ | $O(N \cdot (\varphi(n) + n))$ | `maxima/js_port/src/graph/lattice.js` |
-| `CA.step()` | $O(N \cdot n)$ (or $O(N \cdot (n + q))$ for `majority`) | $O(N)$ (`Uint8Array` $\times 2$) | `js/ca.js` |
-| `LatticeView.draw()` | $O(N \cdot n)$ per frame | $O(N)$ (sheet buckets) | `js/render.js` |
-| `computePath()` (BFS) | $O(N \cdot n)$ | $O(N)$ | `js/pathfind.js` |
-| Dense `jacobiEigenvalues` | $O(N^3)$ (skipped for $N > N_{\max}$) | $O(N^2)$ | `maxima/js_port/src/graph/spectral.js` |
-| `runKpm` | $O(R_{\mathrm{KPM}} \cdot M_{\mathrm{KPM}} \cdot N \cdot n)$ | $O(N + M_{\mathrm{KPM}})$ | `maxima/js_port/src/graph/spectral.js` |
-| `walkStatistics` | $O(M_w \cdot T)$ | $O(N + T)$ | `maxima/js_port/src/dynamics/randomWalk.js` |
-| `distanceCatalog` | $O(\min(\binom{N}{2}, \text{maxPairs}) \cdot \varphi(n)^2)$ | $O(D(N) \cdot \varphi(n))$ | `maxima/js_port/src/erdos/distances.js` |
+| Component                  | Time Complexity                                                                                          | Space Complexity                 | Source                                      |
+| -------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------- |
+| Web Lab `buildNgonLattice` | $O(N \cdot n^3)$ (due to $O(n^2)$ midpoint search $\times$ $O(n)$ `ngonVertices` inside `ngonNeighbour`) | $O(N \cdot n)$                   | `js/ngon.js`                                |
+| Exact `buildCluster`       | $O(N \cdot n \cdot \varphi(n))$                                                                          | $O(N \cdot (\varphi(n) + n))$    | `maxima/js_port/src/graph/lattice.js`       |
+| `CA.step()`                | $O(N \cdot n)$ (or $O(N \cdot (n + q))$ for `majority`)                                                  | $O(N)$ (`Uint8Array` $\times 2$) | `js/ca.js`                                  |
+| `LatticeView.draw()`       | $O(N \cdot n)$ per frame                                                                                 | $O(N)$ (sheet buckets)           | `js/render.js`                              |
+| `computePath()` (BFS)      | $O(N \cdot n)$                                                                                           | $O(N)$                           | `js/pathfind.js`                            |
+| Dense `jacobiEigenvalues`  | $O(N^3)$ (skipped for $N > N_{\max}$)                                                                    | $O(N^2)$                         | `maxima/js_port/src/graph/spectral.js`      |
+| `runKpm`                   | $O(R_{\mathrm{KPM}} \cdot M_{\mathrm{KPM}} \cdot N \cdot n)$                                             | $O(N + M_{\mathrm{KPM}})$        | `maxima/js_port/src/graph/spectral.js`      |
+| `walkStatistics`           | $O(M_w \cdot T)$                                                                                         | $O(N + T)$                       | `maxima/js_port/src/dynamics/randomWalk.js` |
+| `distanceCatalog`          | $O(\min(\binom{N}{2}, \text{maxPairs}) \cdot \varphi(n)^2)$                                              | $O(D(N) \cdot \varphi(n))$       | `maxima/js_port/src/erdos/distances.js`     |
 
 ### 5.2 Numerical Stability, Precision & Determinism
 
@@ -313,4 +316,4 @@ A thorough audit of the source code against the existing prose reveals **seven c
 1. **Sierpiński Mode Is a Tree, Not the Gasket Graph (`js/ngon.js:buildSierpinski`):**
    `buildSierpinski` only populates parent $\to$ child links in `neighbors` and leaves sibling/contact links `null`, so CA and random walks on it operate on a 3-ary tree (not the standard Sierpiński gasket with $d_f = \log 3 / \log 2 \approx 1.585$, $d_w = \log 5 / \log 2 \approx 2.322$, $d_s = 2\log 3/\log 5 \approx 1.365$).
 1. **Erdős Distinct Distances $O(\log n)$ Claim vs. Guth–Katz Theorem (`maxima/js_port/src/erdos/distances.js`, `docs/research_program.md`):**
-   The prose and `distinctDistanceScaling()` predict $D(P_N) = \Theta(\log N)$ distinct distances for $N$ points on the pentagonal lattice. By the **Guth–Katz theorem (2015)**, *any* set of $N$ distinct points in $\mathbb{R}^2$ determines $\Omega(N / \log N)$ distinct Euclidean distances. Therefore, $D(N) = \Theta(\log N)$ is mathematically impossible for $N$ distinct planar points; any apparent sublinear scaling in finite clusters must be checked for (a) multi-sheeted point multiplicity (multiple graph vertices projecting to the same planar centroid), (b) `maxPairs` truncation in `distanceCatalog`, or (c) small-$N$ pre-asymptotic shell effects.
+   The prose and `distinctDistanceScaling()` predict $D(P_N) = \Theta(\log N)$ distinct distances for $N$ points on the pentagonal lattice. By the **Guth–Katz theorem (2015)**, _any_ set of $N$ distinct points in $\mathbb{R}^2$ determines $\Omega(N / \log N)$ distinct Euclidean distances. Therefore, $D(N) = \Theta(\log N)$ is mathematically impossible for $N$ distinct planar points; any apparent sublinear scaling in finite clusters must be checked for (a) multi-sheeted point multiplicity (multiple graph vertices projecting to the same planar centroid), (b) `maxPairs` truncation in `distanceCatalog`, or (c) small-$N$ pre-asymptotic shell effects.

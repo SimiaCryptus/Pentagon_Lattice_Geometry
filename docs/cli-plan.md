@@ -10,29 +10,29 @@
 
 A file-by-file audit of `quadratics/pentagon/` shows a clean natural separation between pure ES-module computation and browser-bound UI/rendering:
 
-| File(s) | Browser / DOM Couplings | Pure Node.js Ready? |
-| --- | --- | --- |
-| `js/ngon.js`, `js/lattice.js` | **None.** Pure ES modules (`Math.*`, `Map`). | **Yes** |
-| `js/field.js`, `js/geometry.js`, `js/affine.js`, `js/kdtree.js` | **None.** Pure ES modules. | **Yes** |
-| `js/ca.js` | **None** (`Uint8Array`, `Map`, `Set`). Uses `Math.random` only when `randomize(density, seed)` is called with `seed = null`. | **Yes** |
-| `js/pathfind.js` | Safe guard `typeof window !== 'undefined'` for `window.PATHFIND_DEBUG`; otherwise pure ES module. | **Yes** |
-| `maxima/js_port/src/**/*.js` (excluding `ui/`) | **None.** Already runs under Node.js via `maxima/js_port/src/cli.js` with Mulberry32 PRNG (`util/rng.js`). | **Yes** |
-| `js/render.js` | `HTMLCanvasElement`, `CanvasRenderingContext2D`, `window.devicePixelRatio`, `ResizeObserver`, `window.addEventListener`. | No (Browser / Playwright) |
-| `js/ui.js` | `document.*`, `window.MathJax`, `window.mermaid`, global `marked`, `fetch()`. | No (Browser / Playwright) |
-| `js/main.js` | `document.getElementById`, `requestAnimationFrame`, `performance.now()`, DOM event listeners. | No (Browser / Playwright) |
+| File(s)                                                         | Browser / DOM Couplings                                                                                                      | Pure Node.js Ready?       |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `js/ngon.js`, `js/lattice.js`                                   | **None.** Pure ES modules (`Math.*`, `Map`).                                                                                 | **Yes**                   |
+| `js/field.js`, `js/geometry.js`, `js/affine.js`, `js/kdtree.js` | **None.** Pure ES modules.                                                                                                   | **Yes**                   |
+| `js/ca.js`                                                      | **None** (`Uint8Array`, `Map`, `Set`). Uses `Math.random` only when `randomize(density, seed)` is called with `seed = null`. | **Yes**                   |
+| `js/pathfind.js`                                                | Safe guard `typeof window !== 'undefined'` for `window.PATHFIND_DEBUG`; otherwise pure ES module.                            | **Yes**                   |
+| `maxima/js_port/src/**/*.js` (excluding `ui/`)                  | **None.** Already runs under Node.js via `maxima/js_port/src/cli.js` with Mulberry32 PRNG (`util/rng.js`).                   | **Yes**                   |
+| `js/render.js`                                                  | `HTMLCanvasElement`, `CanvasRenderingContext2D`, `window.devicePixelRatio`, `ResizeObserver`, `window.addEventListener`.     | No (Browser / Playwright) |
+| `js/ui.js`                                                      | `document.*`, `window.MathJax`, `window.mermaid`, global `marked`, `fetch()`.                                                | No (Browser / Playwright) |
+| `js/main.js`                                                    | `document.getElementById`, `requestAnimationFrame`, `performance.now()`, DOM event listeners.                                | No (Browser / Playwright) |
 
 ### 1.2 Recommended Strategy: **Hybrid (Node.js Engine + Playwright Verifier/Renderer)**
 
 - **Primary Compute Engine — Pure Node.js (`tools/cli.mjs`):** Imports `maxima/js_port/src/` (exact $\mathbb{Z}[\zeta_n]$ clusters, KPM, random walks, holonomy, Erdős distance catalog) and `js/ngon.js` + `js/ca.js` + `js/pathfind.js` directly as native ES modules, using `node:worker_threads` for parallel parameter sweeps.
 - **Visual Renderer & Parity Verifier — Playwright Headless Chromium:** Serves `quadratics/pentagon/` over a local ephemeral HTTP server (`node:http`), opens `index.html`, drives UI state via a thin `window.__PENTAGON_LAB__` hook, captures pixel-exact Canvas 2D PNGs for publication figures, and verifies that the live browser lattice/CA states match the Node.js engine.
 
-| Criterion | Pure Node.js | Playwright Only | **Hybrid (Recommended)** |
-| --- | --- | --- | --- |
-| Sweep throughput ($10^3\text{--}10^5$ runs) | **Excellent** (native V8 + worker threads) | Poor (browser IPC overhead) | **Excellent** (Node.js sweeps) |
-| Refactoring effort | Very low (math modules already pure) | Low | **Low** (one thin `window` hook) |
-| Exact $\mathbb{Z}[\zeta_n]$ + Web UI parity | Cannot verify DOM/Canvas | Native | **Verified** via `verify` subcommand |
-| Publication figure capture | Needs `node-canvas` native deps | **Native** (Canvas 2D exact) | **Native** (Playwright `render`) |
-| GPU / WebGL required? | No (Canvas 2D only) | No | No |
+| Criterion                                   | Pure Node.js                               | Playwright Only              | **Hybrid (Recommended)**             |
+| ------------------------------------------- | ------------------------------------------ | ---------------------------- | ------------------------------------ |
+| Sweep throughput ($10^3\text{--}10^5$ runs) | **Excellent** (native V8 + worker threads) | Poor (browser IPC overhead)  | **Excellent** (Node.js sweeps)       |
+| Refactoring effort                          | Very low (math modules already pure)       | Low                          | **Low** (one thin `window` hook)     |
+| Exact $\mathbb{Z}[\zeta_n]$ + Web UI parity | Cannot verify DOM/Canvas                   | Native                       | **Verified** via `verify` subcommand |
+| Publication figure capture                  | Needs `node-canvas` native deps            | **Native** (Canvas 2D exact) | **Native** (Playwright `render`)     |
+| GPU / WebGL required?                       | No (Canvas 2D only)                        | No                           | No                                   |
 
 ---
 
@@ -66,6 +66,7 @@ All simulation modules in `js/` and `maxima/js_port/src/` are already DOM-free, 
    ```
 
    This leaves all user interactions untouched while giving Playwright deterministic control over CA seeding and stepping.
+
 1. **Targeted Correctness Fixes in Core Modules (required for valid research sweeps):**
    - `js/ca.js:parseLifeRule()`: Lift the `n <= 5` cap to `n <= 24` (or `n <= maxDegree`) so Life rules work properly on hexagons, octagons, decagons, and dodecagons.
    - `js/ca.js:randomize()`: Replace the 32-bit modulo-`1000000` LCG with Mulberry32 (matching `maxima/js_port/src/util/rng.js`) for better statistical uniformity when `seed !== null`.
@@ -103,48 +104,48 @@ node tools/cli.mjs <subcommand> [options]
 npm run cli -- <subcommand> [options]
 ```
 
-| Subcommand | Runtime | Purpose |
-| --- | --- | --- |
-| `run` | Node.js | Execute a single lattice + spectral/RW/holonomy/Erdős/CA analysis run and emit structured JSON/CSV. |
-| `sweep` | Node.js (`worker_threads`) | Run a Cartesian grid or config-driven batch across $(n, R_{\mathrm{BFS}}, \tau, \text{seed})$ or CA rule families; stream rows to `summary.jsonl` and `timeseries.jsonl`. |
-| `benchmark` | Node.js | Run the exact spectral/RW pipeline on calibration controls (`sierpinski-gasket`, `square-torus`, `square-patch`) and assert tolerance against exact theoretical values. |
-| `render` | Playwright | Launch headless Chromium against `index.html`, configure polygon/display/CA state via `window.__PENTAGON_LAB__`, and save deterministic PNG snapshots (or frame sequences). |
-| `verify` | Hybrid (Node + Playwright) | Check determinism (same seed $\Rightarrow$ byte-identical output), graph/CA parity between Node.js and live browser UI, and float64 (`js/ngon.js`) vs. exact $\mathbb{Z}[\zeta_n]$ (`cyclotomic.js`) adjacency equivalence. |
+| Subcommand  | Runtime                    | Purpose                                                                                                                                                                                                                     |
+| ----------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `run`       | Node.js                    | Execute a single lattice + spectral/RW/holonomy/Erdős/CA analysis run and emit structured JSON/CSV.                                                                                                                         |
+| `sweep`     | Node.js (`worker_threads`) | Run a Cartesian grid or config-driven batch across $(n, R_{\mathrm{BFS}}, \tau, \text{seed})$ or CA rule families; stream rows to `summary.jsonl` and `timeseries.jsonl`.                                                   |
+| `benchmark` | Node.js                    | Run the exact spectral/RW pipeline on calibration controls (`sierpinski-gasket`, `square-torus`, `square-patch`) and assert tolerance against exact theoretical values.                                                     |
+| `render`    | Playwright                 | Launch headless Chromium against `index.html`, configure polygon/display/CA state via `window.__PENTAGON_LAB__`, and save deterministic PNG snapshots (or frame sequences).                                                 |
+| `verify`    | Hybrid (Node + Playwright) | Check determinism (same seed $\Rightarrow$ byte-identical output), graph/CA parity between Node.js and live browser UI, and float64 (`js/ngon.js`) vs. exact $\mathbb{Z}[\zeta_n]$ (`cyclotomic.js`) adjacency equivalence. |
 
 ### 3.2 Complete Flag Reference
 
 Flags map 1-to-1 to the parameters in `docs/algorithm-and-math.md`:
 
-| Flag | Type | Default | Maps To | Description |
-| --- | --- | --- | --- | --- |
-| `--engine` | `exact` \| `web` | `exact` | `buildCluster` vs `buildNgonLattice` | Exact $\mathbb{Z}[\zeta_n]$ engine vs. Web Lab float64 engine |
-| `--mode` | `ngon` \| `pinwheel` \| `sierpinski` \| `sierpinski-gasket` | `ngon` | Lattice constructor | Geometry mode |
-| `--n` | `int` (`3..24`) | `5` | $n$ (`n`) | Polygon side count |
-| `--radius` | `int` (`0..12`) | `3` | $R_{\mathrm{BFS}}$ (`radius`/`depth`) | BFS hop depth |
-| `--tau-mode` | `z2` \| `none` \| `every3` \| `signed3` \| `everyn` \| `signedn` \| `kmodn` \| `cap` | `z2` | $\tau$ (`tauMode`) | Sheet-shift cocycle mode (exact engine) |
-| `--cap-threshold` | `float` | `0.3` | $\tau_{\mathrm{cap}}$ (`capThreshold`) | Cut-and-project acceptance threshold |
-| `--pinwheel-dims` | `a,b,c` | `2,1,1` | $a, b, c$ | Pinwheel blade dimensions |
-| `--walks` | `int` | `1000` | $M_w$ (`walks`) | Random walk ensemble size |
-| `--walk-steps` | `int` | `60` | $T$ (`steps`) | Steps per random walk |
-| `--kpm-moments` | `int` | `128` | $M_{\mathrm{KPM}}$ (`moments`) | Chebyshev expansion order |
-| `--kpm-samples` | `int` | `16` | $R_{\mathrm{KPM}}$ (`samples`) | KPM Rademacher probe vectors |
-| `--max-pairs` | `int` (`0` = uncapped) | `60000` | `maxPairs` | Pair cap for exact distance catalog (`0` computes all $\binom{N}{2}$) |
-| `--ca-family` | enum (8 families) | `life` | $\mathcal{F}_{\mathrm{CA}}$ (`ca.family`) | CA rule family (`life`, `parity`, `cyclic`, `majority`, `threshold`, `diffusion`, `sheetflow`, `xor`) |
-| `--ca-rule` | `string` | `B2/S23` | $(B, S)$ (`ca.lifeRule`) | Birth/survival string for `life` |
-| `--ca-states` | `int` (`2..16`) | `2` | $q$ (`ca.numStates`) | Number of CA states |
-| `--ca-threshold` | `int` (`1..5`) | `1` | $\theta_{\mathrm{cyc}}$ / $\theta_{\mathrm{thr}}$ | Cyclic or threshold trigger count |
-| `--ca-seed-shape` | enum \| `random` | `single` | `seedShape` / `randomize` | Initial CA configuration (`single`, `pair`, `triple`, `petal`, `all5`, `ring`, `line`, `random`) |
-| `--ca-density` | `float` (`0..1`) | `0.30` | $\rho_0$ (`density`) | Random CA fill density |
-| `--steps` | `int` | `50` | CA generations | Number of CA steps to simulate |
-| `--sample-every` | `int` | `1` | Sampling stride | Record CA/RW time-series every $k$ steps |
-| `--seed` | `uint32` | `20250101` | `makeRng(seed)` | Deterministic PRNG seed |
-| `--config` | `path` | — | Sweep JSON | Path to batch sweep configuration JSON |
-| `--concurrency` | `int` | `os.cpus().length - 1` | Worker pool size | Parallel workers for `sweep` |
-| `--out` | `dir` | `results/<run-id>` | Output directory | Destination directory for data and artifacts |
-| `--format` | `jsonl` \| `csv` \| `json` | `jsonl` | Output format | Primary structured serialization format |
-| `--headless` | `bool` | `true` | Playwright launch | Run Chromium headless (`--no-headless` for visual debug) |
-| `--timeout` | `ms` | `60000` | Per-job timeout | Maximum runtime per sweep job or Playwright render |
-| `--quiet` | `bool` | `false` | Logging | Suppress progress stdout |
+| Flag              | Type                                                                                 | Default                | Maps To                                           | Description                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------ | ---------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `--engine`        | `exact` \| `web`                                                                     | `exact`                | `buildCluster` vs `buildNgonLattice`              | Exact $\mathbb{Z}[\zeta_n]$ engine vs. Web Lab float64 engine                                         |
+| `--mode`          | `ngon` \| `pinwheel` \| `sierpinski` \| `sierpinski-gasket`                          | `ngon`                 | Lattice constructor                               | Geometry mode                                                                                         |
+| `--n`             | `int` (`3..24`)                                                                      | `5`                    | $n$ (`n`)                                         | Polygon side count                                                                                    |
+| `--radius`        | `int` (`0..12`)                                                                      | `3`                    | $R_{\mathrm{BFS}}$ (`radius`/`depth`)             | BFS hop depth                                                                                         |
+| `--tau-mode`      | `z2` \| `none` \| `every3` \| `signed3` \| `everyn` \| `signedn` \| `kmodn` \| `cap` | `z2`                   | $\tau$ (`tauMode`)                                | Sheet-shift cocycle mode (exact engine)                                                               |
+| `--cap-threshold` | `float`                                                                              | `0.3`                  | $\tau_{\mathrm{cap}}$ (`capThreshold`)            | Cut-and-project acceptance threshold                                                                  |
+| `--pinwheel-dims` | `a,b,c`                                                                              | `2,1,1`                | $a, b, c$                                         | Pinwheel blade dimensions                                                                             |
+| `--walks`         | `int`                                                                                | `1000`                 | $M_w$ (`walks`)                                   | Random walk ensemble size                                                                             |
+| `--walk-steps`    | `int`                                                                                | `60`                   | $T$ (`steps`)                                     | Steps per random walk                                                                                 |
+| `--kpm-moments`   | `int`                                                                                | `128`                  | $M_{\mathrm{KPM}}$ (`moments`)                    | Chebyshev expansion order                                                                             |
+| `--kpm-samples`   | `int`                                                                                | `16`                   | $R_{\mathrm{KPM}}$ (`samples`)                    | KPM Rademacher probe vectors                                                                          |
+| `--max-pairs`     | `int` (`0` = uncapped)                                                               | `60000`                | `maxPairs`                                        | Pair cap for exact distance catalog (`0` computes all $\binom{N}{2}$)                                 |
+| `--ca-family`     | enum (8 families)                                                                    | `life`                 | $\mathcal{F}_{\mathrm{CA}}$ (`ca.family`)         | CA rule family (`life`, `parity`, `cyclic`, `majority`, `threshold`, `diffusion`, `sheetflow`, `xor`) |
+| `--ca-rule`       | `string`                                                                             | `B2/S23`               | $(B, S)$ (`ca.lifeRule`)                          | Birth/survival string for `life`                                                                      |
+| `--ca-states`     | `int` (`2..16`)                                                                      | `2`                    | $q$ (`ca.numStates`)                              | Number of CA states                                                                                   |
+| `--ca-threshold`  | `int` (`1..5`)                                                                       | `1`                    | $\theta_{\mathrm{cyc}}$ / $\theta_{\mathrm{thr}}$ | Cyclic or threshold trigger count                                                                     |
+| `--ca-seed-shape` | enum \| `random`                                                                     | `single`               | `seedShape` / `randomize`                         | Initial CA configuration (`single`, `pair`, `triple`, `petal`, `all5`, `ring`, `line`, `random`)      |
+| `--ca-density`    | `float` (`0..1`)                                                                     | `0.30`                 | $\rho_0$ (`density`)                              | Random CA fill density                                                                                |
+| `--steps`         | `int`                                                                                | `50`                   | CA generations                                    | Number of CA steps to simulate                                                                        |
+| `--sample-every`  | `int`                                                                                | `1`                    | Sampling stride                                   | Record CA/RW time-series every $k$ steps                                                              |
+| `--seed`          | `uint32`                                                                             | `20250101`             | `makeRng(seed)`                                   | Deterministic PRNG seed                                                                               |
+| `--config`        | `path`                                                                               | —                      | Sweep JSON                                        | Path to batch sweep configuration JSON                                                                |
+| `--concurrency`   | `int`                                                                                | `os.cpus().length - 1` | Worker pool size                                  | Parallel workers for `sweep`                                                                          |
+| `--out`           | `dir`                                                                                | `results/<run-id>`     | Output directory                                  | Destination directory for data and artifacts                                                          |
+| `--format`        | `jsonl` \| `csv` \| `json`                                                           | `jsonl`                | Output format                                     | Primary structured serialization format                                                               |
+| `--headless`      | `bool`                                                                               | `true`                 | Playwright launch                                 | Run Chromium headless (`--no-headless` for visual debug)                                              |
+| `--timeout`       | `ms`                                                                                 | `60000`                | Per-job timeout                                   | Maximum runtime per sweep job or Playwright render                                                    |
+| `--quiet`         | `bool`                                                                               | `false`                | Logging                                           | Suppress progress stdout                                                                              |
 
 ### 3.3 Example Sweep Configuration Schema (`tools/configs/convergence.json`)
 
@@ -171,12 +172,12 @@ Flags map 1-to-1 to the parameters in `docs/algorithm-and-math.md`:
 
 ### 3.4 Standard Exit Codes
 
-| Code | Meaning |
-| --- | --- |
-| `0` | Success (all jobs completed and all `verify` / `benchmark` assertions passed). |
-| `1` | Verification or benchmark assertion failure (e.g., determinism mismatch, parity divergence, Sierpiński tolerance exceeded). |
-| `2` | Invalid CLI arguments or malformed JSON config. |
-| `3` | Runtime error (e.g., `maxCells` exceeded, Playwright timeout, I/O error). |
+| Code | Meaning                                                                                                                     |
+| ---- | --------------------------------------------------------------------------------------------------------------------------- |
+| `0`  | Success (all jobs completed and all `verify` / `benchmark` assertions passed).                                              |
+| `1`  | Verification or benchmark assertion failure (e.g., determinism mismatch, parity divergence, Sierpiński tolerance exceeded). |
+| `2`  | Invalid CLI arguments or malformed JSON config.                                                                             |
+| `3`  | Runtime error (e.g., `maxCells` exceeded, Playwright timeout, I/O error).                                                   |
 
 ---
 

@@ -11,25 +11,10 @@
     "name": "s6-parity-exact",
     "engine": "exact",
     "grid": {
-      "n": [
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        10,
-        12
-      ],
-      "radius": [
-        2,
-        3,
-        4
-      ]
+      "n": [3, 4, 5, 6, 7, 8, 10, 12],
+      "radius": [2, 3, 4]
     },
-    "seeds": [
-      501
-    ],
+    "seeds": [501],
     "fixed": {
       "tauMode": "z2",
       "walks": 0,
@@ -37,9 +22,7 @@
       "eigMaxN": 0,
       "sampleEvery": 0
     },
-    "modules": [
-      "bfs"
-    ]
+    "modules": ["bfs"]
   },
   "wallTimeMs": 110,
   "jobsTotal": 24,
