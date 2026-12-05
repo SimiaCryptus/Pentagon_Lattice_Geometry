@@ -1,0 +1,12 @@
+1
+00:00:03,074 --> 00:00:13,634
+The Sheet-flow rule adds each live neighbor's sheet index to a tile's state modulo four. On the two-sheet pentagon cover, Sheet-one tiles act as steady batteries pumping Sheet zero.
+
+2
+00:00:14,332 --> 00:00:23,427
+Now switch to the square lattice with the exact same rule and seed. Because squares live on a single sheet with index zero, every tile freezes completely.
+
+3
+00:00:24,340 --> 00:00:33,485
+From angular deficits to bipartite ping-pong and topological sheet-flow, every regime is yours to explore in the live lab and hands-on experiments.
+

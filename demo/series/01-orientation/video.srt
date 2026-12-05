@@ -1,0 +1,16 @@
+1
+00:00:02,771 --> 00:00:12,046
+Regular pentagons cannot tile the flat plane. Three leave a thirty-six degree gap, and four overlap. So we lift them onto two translucent sheets.
+
+2
+00:00:12,812 --> 00:00:20,397
+Press edge keys one, two, and three to walk across edges. Notice how every single step flips between Sheet zero and Sheet one.
+
+3
+00:00:21,141 --> 00:00:29,491
+The lab starts with one live cell under Life rule B2 S23. Step once, and the lone cell vanishes immediately for lack of neighbors.
+
+4
+00:00:30,228 --> 00:00:38,418
+Raise the radius to four, rebuild, and apply a thirty percent random fill. Watch the chaos prune down into a crisp period-two oscillator.
+
