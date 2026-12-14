@@ -1,0 +1,73 @@
+{
+  "projectName": "Pentagonal Lattice Geometry",
+  "tagline": "A multi-sheeted covering construction where the regular pentagon develops fractional dimension (d ≈ 2.37) and spinor-like holonomy.",
+  "repoUrl": "math.cognotik.com/experiments/pentagon/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#0b0d12",
+    "surface": "#161922",
+    "brand": "#ffb454",
+    "accent": "#5fb3ff",
+    "text": "#e8ecf1",
+    "textMuted": "#8a93a3"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Math",
+    "title": "Pentagonal Lattice Geometry",
+    "subtitle": "Lift regular pentagons onto a two-sheet covering space.",
+    "badges": ["2-Sheet Cover", "d ≈ 2.37", "Pentagonal CA"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Explore Pentagonal Lattice",
+    "subtitle": "Interactive multi-sheet geometry & cellular automata lab — free in your browser.",
+    "url": "math.cognotik.com/experiments/pentagon/",
+    "cta": "Launch Lab"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 20,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-orientation",
+      "label": "Two-Sheet Pentagon Cover",
+      "startSec": 2.65,
+      "endSec": 13.85
+    },
+    {
+      "slug": "02-geometry-and-sheets",
+      "label": "Ten Tiles & Overlapping Sheets",
+      "startSec": 19.75,
+      "endSec": 30.6
+    },
+    {
+      "slug": "03-bipartite-ping-pong",
+      "label": "Bipartite Sheet Ping-Pong",
+      "startSec": 24.9,
+      "endSec": 35.65
+    },
+    {
+      "slug": "04-life-and-excitable-waves",
+      "label": "Cyclic Excitable Waves",
+      "startSec": 28.85,
+      "endSec": 40.35
+    },
+    {
+      "slug": "05-sheet-flow-and-synthesis",
+      "label": "Topological Sheet-Flow",
+      "startSec": 3.0,
+      "endSec": 15.05
+    }
+  ]
+}
