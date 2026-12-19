@@ -127,7 +127,7 @@ Figure 1 shows three headless Playwright/Canvas snapshots rendered directly by `
 
 |                   Pentagon ($n=5, R=3$) $\mathbb{Z}_2$ Cover                    |                            Pentagon Sheetflow CA ($t=12$)                            |                         Octagon ($n=8, R=3$) Single Cover                          |
 | :-----------------------------------------------------------------------------: | :----------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------: |
-| ![Pentagon Z2 Cover](../results/research-agenda/fig1/figures/ngon_n5_r3_t0.png) | ![Pentagon Sheetflow CA](../results/research-agenda/fig1/figures/ngon_n5_r3_t12.png) | ![Octagon Single Cover](../results/research-agenda/fig1/figures/ngon_n8_r3_t0.png) |
+| ![Pentagon Z2 Cover](../results/research-agenda/fig1/figures/ngon_n5_r3_t0.webp) | ![Pentagon Sheetflow CA](../results/research-agenda/fig1/figures/ngon_n5_r3_t12.webp) | ![Octagon Single Cover](../results/research-agenda/fig1/figures/ngon_n8_r3_t0.webp) |
 
 _Figure 1: Headless rendered lattice and CA snapshots from `results/research-agenda/fig1/figures/`: (left) $n=5, R=3$ canonical $\mathbb{Z}_2$ orientation cover; (center) `sheetflow` CA state at $t=12$ ($\rho_0 = 0.3$, seed `42`); (right) $n=8, R=3$ single-sheet cover._
 
@@ -292,7 +292,7 @@ node quadratics/pentagon/tools/run-research-agenda.mjs
 ```
 
 - **Self-Contained HTML Report:** [results/research-agenda/report.html](../results/research-agenda/report.html)
-- **Visual Snapshots (Figure 1):** `results/research-agenda/fig1/figures/ngon_n5_r3_t0.png`, `ngon_n5_r3_t12.png`, `ngon_n8_r3_t0.png`
+- **Visual Snapshots (Figure 1):** `results/research-agenda/fig1/figures/ngon_n5_r3_t0.webp`, `ngon_n5_r3_t12.webp`, `ngon_n8_r3_t0.webp`
 - **Per-Suite Data & Configs:** `results/research-agenda/s1-benchmark/` through `s6-parity-web/` and `results/research-agenda/configs/`
 
 ---
