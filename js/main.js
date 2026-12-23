@@ -13,6 +13,7 @@ import { LatticeView } from './render.js';
 import { renderTileInfo, appendWalkStep, clearWalk } from './ui.js';
 import { initDocs } from './ui.js';
 import { CA } from './ca.js';
+import { createExperimentConfig } from '../../../js/experiment-config.js';
 
 const canvas = document.getElementById('lattice');
 const view = new LatticeView(canvas);
@@ -122,6 +123,8 @@ const els = {
   caGen: $('caGen'),
   caPop: $('caPop'),
   caBySheet: $('caBySheet'),
+  telemetry: $('telemetry'),
+  btnResetDefaults: $('btn-reset-defaults'),
   // value displays
   alphaSelVal: $('alphaSelVal'),
   alphaOtherVal: $('alphaOtherVal'),
@@ -133,6 +136,7 @@ const els = {
 };
 
 let lattice = null;
+let expConfig = null;
 let currentTileIdx = 0;
 let ca = null;
 let caPlaying = false;
@@ -290,15 +294,20 @@ function initCA() {
     cyclicThreshold: parseInt(els.caThreshold.value, 10) || 1,
   });
   ca.setLifeRule(els.caLifeRule.value);
-  ca.seedPoint(0, 1);
+  const initShape = els.caSeedShape ? els.caSeedShape.value || 'single' : 'single';
+  ca.seedShape(initShape, 0);
   view.setCA(ca);
   updateCAStats();
 }
 
 function updateCAStats() {
   if (!ca) return;
+  const pop = ca.population();
   els.caGen.textContent = String(ca.generation);
-  els.caPop.textContent = String(ca.population());
+  els.caPop.textContent = String(pop);
+  if (els.telemetry) {
+    els.telemetry.textContent = `gen ${ca.generation} · pop ${pop}`;
+  }
   const by = ca.populationBySheet();
   if (by.size === 0) {
     els.caBySheet.textContent = '—';
@@ -326,7 +335,9 @@ function caTick(now) {
 function caPlayPause(force) {
   if (typeof force === 'boolean') caPlaying = force;
   else caPlaying = !caPlaying;
-  els.caPlay.textContent = caPlaying ? '⏸ Pause' : '▶ Play';
+  els.caPlay.innerHTML = caPlaying
+    ? '⏸ <span class="exp-hide-mobile">Pause</span>'
+    : '▶ <span class="exp-hide-mobile">Play</span>';
   if (caPlaying) {
     caLastStepTime = performance.now();
     caRAF = requestAnimationFrame(caTick);
@@ -345,29 +356,40 @@ function updateFamilyVisibility() {
 
 // ── Event wiring ─────────────────────────────────────────────────────────────
 
-els.rebuild.addEventListener('click', rebuild);
+els.rebuild.addEventListener('click', () => {
+  rebuild();
+  if (expConfig) expConfig.notifyChange();
+});
 els.reset.addEventListener('click', () => {
   view.fit();
   view.draw();
+  if (expConfig) expConfig.notifyChange();
+});
+els.radius.addEventListener('change', () => {
+  if (expConfig) expConfig.notifyChange();
 });
 
 els.polyType.addEventListener('change', () => {
   updatePolyTypeUI();
   // Auto-rebuild when type changes.
   rebuild();
+  if (expConfig) expConfig.notifyChange();
 });
 els.customN.addEventListener('change', () => {
   if (els.polyType.value === 'custom') {
     updatePolyTypeUI();
     rebuild();
   }
+  if (expConfig) expConfig.notifyChange();
 });
 els.sierpinskiDepth.addEventListener('change', () => {
   if (els.polyType.value === 'sierpinski') rebuild();
+  if (expConfig) expConfig.notifyChange();
 });
 if (els.pinwheelHypSheets) {
   els.pinwheelHypSheets.addEventListener('change', () => {
     if (els.polyType.value === 'pinwheel') rebuild();
+    if (expConfig) expConfig.notifyChange();
   });
 }
 // Pinwheel a, b, c dimension changes trigger rebuild.
@@ -382,6 +404,7 @@ if (els.pinwheelHypSheets) {
         els.pinwheelC = document.getElementById('pinwheelC');
         rebuild();
       }
+      if (expConfig) expConfig.notifyChange();
     });
 });
 
@@ -389,12 +412,18 @@ if (els.pinwheelHypSheets) {
 function bindCheckbox(el, name) {
   if (!el) return;
   view.setOption(name, el.checked);
-  el.addEventListener('change', (e) => view.setOption(name, e.target.checked));
+  el.addEventListener('change', (e) => {
+    view.setOption(name, e.target.checked);
+    if (expConfig) expConfig.notifyChange();
+  });
 }
 function bindSelect(el, name) {
   if (!el) return;
   view.setOption(name, el.value);
-  el.addEventListener('change', (e) => view.setOption(name, e.target.value));
+  el.addEventListener('change', (e) => {
+    view.setOption(name, e.target.value);
+    if (expConfig) expConfig.notifyChange();
+  });
 }
 function bindRange(el, name, display, transform = (x) => x, fmt = (x) => x) {
   if (!el) return;
@@ -404,7 +433,10 @@ function bindRange(el, name, display, transform = (x) => x, fmt = (x) => x) {
     if (display) display.textContent = fmt(v);
   };
   apply();
-  el.addEventListener('input', apply);
+  el.addEventListener('input', () => {
+    apply();
+    if (expConfig) expConfig.notifyChange();
+  });
 }
 
 bindSelect(els.colorMode, 'colorMode');
@@ -479,37 +511,50 @@ els.caFamily.addEventListener('change', () => {
   if (ca) ca.setFamily(els.caFamily.value);
   updateFamilyVisibility();
   view.draw();
+  if (expConfig) expConfig.notifyChange();
 });
 els.caLifeRule.addEventListener('change', () => {
   if (ca) ca.setLifeRule(els.caLifeRule.value);
   if (els.caLifePreset && els.caLifePreset.value !== els.caLifeRule.value) {
     els.caLifePreset.value = '';
   }
+  if (expConfig) expConfig.notifyChange();
 });
 els.caLifePreset.addEventListener('change', () => {
   const v = els.caLifePreset.value;
   if (!v) return;
   els.caLifeRule.value = v;
   if (ca) ca.setLifeRule(v);
+  if (expConfig) expConfig.notifyChange();
 });
 els.caNumStates.addEventListener('change', () => {
   const n = Math.max(2, Math.min(16, parseInt(els.caNumStates.value, 10) || 2));
   if (ca) ca.setNumStates(n);
   view.draw();
   updateCAStats();
+  if (expConfig) expConfig.notifyChange();
 });
 els.caThreshold.addEventListener('input', () => {
   const t = parseInt(els.caThreshold.value, 10) || 1;
   els.caThresholdVal.textContent = String(t);
   if (ca) ca.setCyclicThreshold(t);
+  if (expConfig) expConfig.notifyChange();
 });
 els.caDensity.addEventListener('input', () => {
   const d = (parseInt(els.caDensity.value, 10) || 0) / 100;
   els.caDensityVal.textContent = d.toFixed(2);
+  if (expConfig) expConfig.notifyChange();
 });
 els.caSpeed.addEventListener('input', () => {
   caStepsPerSec = Math.max(1, parseInt(els.caSpeed.value, 10) || 1);
   els.caSpeedVal.textContent = String(caStepsPerSec);
+  if (expConfig) expConfig.notifyChange();
+});
+els.caSeedShape.addEventListener('change', () => {
+  if (expConfig) expConfig.notifyChange();
+});
+els.caPaintMode.addEventListener('change', () => {
+  if (expConfig) expConfig.notifyChange();
 });
 els.caPlay.addEventListener('click', () => caPlayPause());
 els.caStep.addEventListener('click', () => {
@@ -574,30 +619,85 @@ els.clearHist.addEventListener('click', () => {
   if (lattice) appendWalkStep(els.walk, lattice.tiles[currentTileIdx], null, 'origin');
 });
 
-// Canvas interaction: click to select, drag to pan, wheel to zoom.
-let dragging = false;
+// Canvas interaction: click/tap to select or paint, drag to pan, wheel/pinch to zoom.
+const activePointers = new Map();
 let dragMoved = false;
 let lastX = 0,
   lastY = 0;
-canvas.addEventListener('mousedown', (e) => {
-  dragging = true;
-  dragMoved = false;
-  lastX = e.clientX;
-  lastY = e.clientY;
+let prevPinchDist = 0;
+let prevMidX = 0,
+  prevMidY = 0;
+
+function getPinchMetrics() {
+  const pts = [...activePointers.values()];
+  const dx = pts[1].x - pts[0].x;
+  const dy = pts[1].y - pts[0].y;
+  return {
+    dist: Math.hypot(dx, dy),
+    midX: (pts[0].x + pts[1].x) / 2,
+    midY: (pts[0].y + pts[1].y) / 2,
+  };
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  try {
+    canvas.setPointerCapture(e.pointerId);
+  } catch {
+    /* ignore */
+  }
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (activePointers.size === 1) {
+    dragMoved = false;
+    lastX = e.clientX;
+    lastY = e.clientY;
+  } else if (activePointers.size === 2) {
+    dragMoved = true;
+    const m = getPinchMetrics();
+    prevPinchDist = m.dist;
+    prevMidX = m.midX;
+    prevMidY = m.midY;
+  }
 });
-window.addEventListener('mousemove', (e) => {
-  if (!dragging) return;
-  const dx = e.clientX - lastX;
-  const dy = e.clientY - lastY;
-  if (Math.abs(dx) + Math.abs(dy) > 2) dragMoved = true;
-  lastX = e.clientX;
-  lastY = e.clientY;
-  view.pan(dx, dy);
+
+canvas.addEventListener('pointermove', (e) => {
+  if (!activePointers.has(e.pointerId)) return;
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (activePointers.size === 1) {
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    if (Math.abs(dx) + Math.abs(dy) > 3) dragMoved = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    view.pan(dx, dy);
+  } else if (activePointers.size === 2) {
+    const m = getPinchMetrics();
+    const dx = m.midX - prevMidX;
+    const dy = m.midY - prevMidY;
+    view.pan(dx, dy);
+    if (prevPinchDist > 0 && m.dist > 0) {
+      const [sx, sy] = view.eventToCanvas({ clientX: m.midX, clientY: m.midY });
+      view.zoom(m.dist / prevPinchDist, sx, sy);
+    }
+    prevPinchDist = m.dist;
+    prevMidX = m.midX;
+    prevMidY = m.midY;
+  }
 });
-window.addEventListener('mouseup', (e) => {
-  if (!dragging) return;
-  dragging = false;
-  if (!dragMoved) {
+
+function handlePointerEnd(e) {
+  if (!activePointers.has(e.pointerId)) return;
+  const wasSingleTap = e.type === 'pointerup' && activePointers.size === 1 && !dragMoved;
+  activePointers.delete(e.pointerId);
+  if (activePointers.size === 1) {
+    const rem = [...activePointers.values()][0];
+    lastX = rem.x;
+    lastY = rem.y;
+  }
+  if (activePointers.size === 0 && dragMoved && expConfig) {
+    expConfig.notifyChange();
+  }
+  if (wasSingleTap) {
     const [sx, sy] = view.eventToCanvas(e);
     const idx = view.pickTile(sx, sy);
     if (idx !== null) {
@@ -614,7 +714,17 @@ window.addEventListener('mouseup', (e) => {
       }
     }
   }
-});
+}
+
+canvas.addEventListener('pointerup', handlePointerEnd);
+canvas.addEventListener('pointercancel', handlePointerEnd);
+
+if (els.btnResetDefaults) {
+  els.btnResetDefaults.addEventListener('click', () => {
+    caPlayPause(false);
+    if (expConfig) expConfig.resetDefaults({ push: true });
+  });
+}
 canvas.addEventListener(
   'wheel',
   (e) => {
@@ -622,6 +732,7 @@ canvas.addEventListener(
     const [sx, sy] = view.eventToCanvas(e);
     const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
     view.zoom(factor, sx, sy);
+    if (expConfig) expConfig.notifyChange();
   },
   { passive: false }
 );
@@ -667,8 +778,255 @@ window.addEventListener('keydown', (e) => {
   appendWalkStep(els.walk, lattice.tiles[nIdx], k);
 });
 
-// initial build
-rebuild();
+// ---- Config-centric schema, URL/favorites lifecycle ---------------------
+const CONFIG_SCHEMA = {
+  // Lattice construction (structural)
+  polyType: {
+    type: 'enum',
+    options: [
+      'pentagon',
+      'triangle',
+      'square',
+      'hexagon',
+      'heptagon',
+      'octagon',
+      'decagon',
+      'dodecagon',
+      'custom',
+      'pinwheel',
+      'sierpinski',
+    ],
+    default: 'pentagon',
+    urlKey: 'poly',
+    structural: true,
+  },
+  customN: { type: 'int', min: 3, max: 24, default: 7, urlKey: 'n', structural: true },
+  sierpinskiDepth: { type: 'int', min: 1, max: 7, default: 4, urlKey: 'sdepth', structural: true },
+  radius: { type: 'int', min: 0, max: 12, default: 3, urlKey: 'r', structural: true },
+  pinwheelA: { type: 'float', min: 0.5, max: 6, precision: 2, default: 2, urlKey: 'pa', structural: true },
+  pinwheelB: { type: 'float', min: 0.5, max: 6, precision: 2, default: 1, urlKey: 'pb', structural: true },
+  pinwheelC: { type: 'float', min: 0.5, max: 6, precision: 2, default: 1, urlKey: 'pc', structural: true },
+  pinwheelHypSheets: { type: 'bool', default: false, urlKey: 'phyp', structural: true },
+  // CA rules, speed, init
+  caOverlay: { type: 'bool', default: true, urlKey: 'cao' },
+  caFamily: {
+    type: 'enum',
+    options: ['life', 'parity', 'cyclic', 'majority', 'threshold', 'diffusion', 'sheetflow', 'xor'],
+    default: 'life',
+    urlKey: 'caf',
+  },
+  caLifeRule: { type: 'string', default: 'B2/S23', urlKey: 'car' },
+  caNumStates: { type: 'int', min: 2, max: 16, default: 2, urlKey: 'cas' },
+  caThreshold: { type: 'int', min: 1, max: 5, default: 1, urlKey: 'cat' },
+  caSpeed: { type: 'int', min: 1, max: 60, default: 8, urlKey: 'caspd' },
+  caSeedShape: {
+    type: 'enum',
+    options: ['single', 'pair', 'triple', 'petal', 'all5', 'ring', 'line'],
+    default: 'single',
+    urlKey: 'cainit',
+  },
+  caDensity: { type: 'int', min: 0, max: 100, default: 30, urlKey: 'cadens' },
+  caPaintMode: { type: 'bool', default: false, urlKey: 'capaint' },
+  // Display & visuals
+  colorMode: { type: 'enum', options: ['sheet', 'orient', 'depth', 'flat'], default: 'sheet', urlKey: 'cm' },
+  palette: { type: 'enum', options: ['hsl', 'warm', 'cool', 'mono'], default: 'hsl', urlKey: 'pal' },
+  alphaSel: { type: 'int', min: 0, max: 100, default: 92, urlKey: 'asel' },
+  alphaOther: { type: 'int', min: 0, max: 100, default: 28, urlKey: 'aoth' },
+  sat: { type: 'int', min: 0, max: 100, default: 60 },
+  light: { type: 'int', min: 0, max: 100, default: 56 },
+  border: { type: 'int', min: 0, max: 40, default: 13, urlKey: 'bw' },
+  fillTiles: { type: 'bool', default: true, urlKey: 'fill' },
+  strokeTiles: { type: 'bool', default: true, urlKey: 'stroke' },
+  onlySelSheet: { type: 'bool', default: false, urlKey: 'onlysel' },
+  originGuide: { type: 'bool', default: true, urlKey: 'orig' },
+  bgGradient: { type: 'bool', default: true, urlKey: 'bg' },
+  tileLabels: { type: 'bool', default: true, urlKey: 'tlbl' },
+  edgeLabels: { type: 'bool', default: true, urlKey: 'elbl' },
+  depthLabels: { type: 'bool', default: false, urlKey: 'dlbl' },
+  indexLabels: { type: 'bool', default: false, urlKey: 'ilbl' },
+  labelsAllSheets: { type: 'bool', default: false, urlKey: 'alllbl' },
+  labelSize: { type: 'int', min: 6, max: 20, default: 10, urlKey: 'lsize' },
+  showSelGlow: { type: 'bool', default: true, urlKey: 'sglow' },
+  showNeighborLinks: { type: 'bool', default: true, urlKey: 'nlinks' },
+  glow: { type: 'int', min: 0, max: 40, default: 14 },
+  // Camera
+  camera: { type: 'json', category: 'camera', default: null },
+};
+
+function readDomState() {
+  return {
+    polyType: els.polyType.value,
+    customN: parseInt(els.customN.value, 10) || 7,
+    sierpinskiDepth: parseInt(els.sierpinskiDepth.value, 10) || 4,
+    radius: Number.isFinite(parseInt(els.radius.value, 10)) ? parseInt(els.radius.value, 10) : 3,
+    pinwheelA: parseFloat(els.pinwheelA?.value) || 2,
+    pinwheelB: parseFloat(els.pinwheelB?.value) || 1,
+    pinwheelC: parseFloat(els.pinwheelC?.value) || 1,
+    pinwheelHypSheets: Boolean(els.pinwheelHypSheets?.checked),
+    caOverlay: els.caOverlay.checked,
+    caFamily: els.caFamily.value,
+    caLifeRule: els.caLifeRule.value,
+    caNumStates: parseInt(els.caNumStates.value, 10) || 2,
+    caThreshold: parseInt(els.caThreshold.value, 10) || 1,
+    caSpeed: parseInt(els.caSpeed.value, 10) || 8,
+    caSeedShape: els.caSeedShape.value,
+    caDensity: parseInt(els.caDensity.value, 10) || 0,
+    caPaintMode: els.caPaintMode.checked,
+    colorMode: els.colorMode.value,
+    palette: els.palette.value,
+    alphaSel: parseInt(els.alphaSel.value, 10),
+    alphaOther: parseInt(els.alphaOther.value, 10),
+    sat: parseInt(els.sat.value, 10),
+    light: parseInt(els.light.value, 10),
+    border: parseInt(els.border.value, 10),
+    fillTiles: els.fillTiles.checked,
+    strokeTiles: els.strokeTiles.checked,
+    onlySelSheet: els.onlySelSheet.checked,
+    originGuide: els.originGuide.checked,
+    bgGradient: els.bgGradient.checked,
+    tileLabels: els.tileLabels.checked,
+    edgeLabels: els.edgelabels.checked,
+    depthLabels: els.depthLabels.checked,
+    indexLabels: els.indexLabels.checked,
+    labelsAllSheets: els.labelsAllSheets.checked,
+    labelSize: parseInt(els.labelSize.value, 10),
+    showSelGlow: els.showSelGlow.checked,
+    showNeighborLinks: els.showNeighborLinks.checked,
+    glow: parseInt(els.glow.value, 10),
+    camera: {
+      scale: Math.round(view.scale * 100) / 100,
+      x: Math.round(view.offset.x * 10) / 10,
+      y: Math.round(view.offset.y * 10) / 10,
+    },
+  };
+}
+
+function applyDomState(s, { structural }) {
+  els.polyType.value = s.polyType;
+  els.customN.value = String(s.customN);
+  els.sierpinskiDepth.value = String(s.sierpinskiDepth);
+  els.radius.value = String(s.radius);
+  if (els.pinwheelA) els.pinwheelA.value = String(s.pinwheelA);
+  if (els.pinwheelB) els.pinwheelB.value = String(s.pinwheelB);
+  if (els.pinwheelC) els.pinwheelC.value = String(s.pinwheelC);
+  if (els.pinwheelHypSheets) els.pinwheelHypSheets.checked = Boolean(s.pinwheelHypSheets);
+
+  els.caOverlay.checked = Boolean(s.caOverlay);
+  view.options.caOverlay = Boolean(s.caOverlay);
+  els.caFamily.value = s.caFamily;
+  els.caLifeRule.value = s.caLifeRule;
+  if (els.caLifePreset) {
+    const hasOpt = [...els.caLifePreset.options].some((o) => o.value === s.caLifeRule);
+    els.caLifePreset.value = hasOpt ? s.caLifeRule : '';
+  }
+  els.caNumStates.value = String(s.caNumStates);
+  els.caThreshold.value = String(s.caThreshold);
+  els.caThresholdVal.textContent = String(s.caThreshold);
+  els.caSpeed.value = String(s.caSpeed);
+  caStepsPerSec = Math.max(1, s.caSpeed);
+  els.caSpeedVal.textContent = String(caStepsPerSec);
+  els.caSeedShape.value = s.caSeedShape;
+  els.caDensity.value = String(s.caDensity);
+  els.caDensityVal.textContent = (s.caDensity / 100).toFixed(2);
+  els.caPaintMode.checked = Boolean(s.caPaintMode);
+
+  els.colorMode.value = s.colorMode;
+  view.options.colorMode = s.colorMode;
+  els.palette.value = s.palette;
+  view.options.palette = s.palette;
+  els.alphaSel.value = String(s.alphaSel);
+  els.alphaSelVal.textContent = (s.alphaSel / 100).toFixed(2);
+  view.options.alphaSelected = s.alphaSel / 100;
+  els.alphaOther.value = String(s.alphaOther);
+  els.alphaOtherVal.textContent = (s.alphaOther / 100).toFixed(2);
+  view.options.alphaOther = s.alphaOther / 100;
+  els.sat.value = String(s.sat);
+  els.satVal.textContent = String(s.sat);
+  view.options.saturation = s.sat;
+  els.light.value = String(s.light);
+  els.lightVal.textContent = String(s.light);
+  view.options.lightness = s.light;
+  els.border.value = String(s.border);
+  els.borderVal.textContent = (s.border / 10).toFixed(1);
+  view.options.borderWidth = s.border / 10;
+  els.fillTiles.checked = Boolean(s.fillTiles);
+  view.options.fillTiles = Boolean(s.fillTiles);
+  els.strokeTiles.checked = Boolean(s.strokeTiles);
+  view.options.strokeTiles = Boolean(s.strokeTiles);
+  els.onlySelSheet.checked = Boolean(s.onlySelSheet);
+  view.options.onlySelSheet = Boolean(s.onlySelSheet);
+  els.originGuide.checked = Boolean(s.originGuide);
+  view.options.originGuide = Boolean(s.originGuide);
+  els.bgGradient.checked = Boolean(s.bgGradient);
+  view.options.bgGradient = Boolean(s.bgGradient);
+  els.tileLabels.checked = Boolean(s.tileLabels);
+  view.options.tileLabels = Boolean(s.tileLabels);
+  els.edgelabels.checked = Boolean(s.edgeLabels);
+  view.options.edgeLabels = Boolean(s.edgeLabels);
+  els.depthLabels.checked = Boolean(s.depthLabels);
+  view.options.depthLabels = Boolean(s.depthLabels);
+  els.indexLabels.checked = Boolean(s.indexLabels);
+  view.options.indexLabels = Boolean(s.indexLabels);
+  els.labelsAllSheets.checked = Boolean(s.labelsAllSheets);
+  view.options.labelsAllSheets = Boolean(s.labelsAllSheets);
+  els.labelSize.value = String(s.labelSize);
+  els.labelSizeVal.textContent = String(s.labelSize);
+  view.options.labelSize = s.labelSize;
+  els.showSelGlow.checked = Boolean(s.showSelGlow);
+  view.options.showSelGlow = Boolean(s.showSelGlow);
+  els.showNeighborLinks.checked = Boolean(s.showNeighborLinks);
+  view.options.showNeighborLinks = Boolean(s.showNeighborLinks);
+  els.glow.value = String(s.glow);
+  els.glowVal.textContent = String(s.glow);
+  view.options.glowStrength = s.glow;
+
+  updateFamilyVisibility();
+
+  if (structural || !lattice) {
+    caPlayPause(false);
+    rebuild();
+  } else if (ca) {
+    ca.setFamily(s.caFamily);
+    ca.setLifeRule(s.caLifeRule);
+    ca.setNumStates(s.caNumStates);
+    ca.setCyclicThreshold(s.caThreshold);
+    updateCAStats();
+  }
+
+  if (s.camera && typeof s.camera === 'object') {
+    if (Number.isFinite(s.camera.scale)) view.scale = Math.max(1, Math.min(2000, s.camera.scale));
+    if (Number.isFinite(s.camera.x)) view.offset.x = s.camera.x;
+    if (Number.isFinite(s.camera.y)) view.offset.y = s.camera.y;
+  }
+  view.draw();
+}
+
+expConfig = createExperimentConfig({
+  slug: 'pentagon',
+  version: 1,
+  schema: CONFIG_SCHEMA,
+  getState: readDomState,
+  applyState: applyDomState,
+  isRunning: () => caPlaying,
+  onVisibilityPause: () => caPlayPause(false),
+  onVisibilityResume: () => caPlayPause(true),
+  onLaunchFlags: ({ autoplay, warmup }) => {
+    if (warmup > 0 && ca) {
+      const steps = Math.min(warmup, 2000);
+      for (let i = 0; i < steps; i++) ca.step();
+      ensureCAOverlayOn();
+      view.draw();
+      updateCAStats();
+    }
+    if (autoplay === true) {
+      ensureCAOverlayOn();
+      caPlayPause(true);
+    } else if (autoplay === false) {
+      caPlayPause(false);
+    }
+  },
+});
+
 initDocs();
 
 // Non-invasive automation/verification hook (used by Playwright harness)
