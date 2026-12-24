@@ -8,21 +8,22 @@
 
 ### Launching the Lab
 
-From the repository root (`/home/andrew/code/Math`), start a local static server:
+From the `Math/` root directory, start a local static server:
 
 ```bash
-npm run serve
+npx http-server -p 8080
 ```
 
-Then open `http://localhost:8080/quadratics/pentagon/index.html` in your browser (or open the hosted page at `https://math.cognotik.com/quadratics/pentagon/index.html`).
+Then open `http://localhost:8080/experiments/pentagon/index.html` in your browser (or open the hosted page at `https://math.cognotik.com/pentagon-lattice-geometry/explore/`).
 
 ### Essential Controls at a Glance
 
-- **Canvas navigation:** Drag to pan, scroll to zoom, click any tile to select it (its sheet moves to the foreground), and click `Reset View` to re-center.
+- **Top floating HUD:** Use `▶ Play` (or `Space`) to run the CA, `⏭ Step` (or `N`) to advance one generation, and `↺ Reset` to clear to `gen 0`. Live `gen · pop` telemetry stays visible at top right beside the **`⚙ Settings`** button (shortcut `S` or `,`).
+- **Centralized `⚙ Settings` popup:** Organized into five tabs—**Lattice**, **CA**, **Inspector**, **Visuals**, and **About**—with a top `Filter settings…` search box. Click `◧` in the popup header to dock it to the right edge while running these labs.
+- **Canvas navigation:** Drag to pan, scroll or pinch to zoom, click any tile to select it (its sheet moves to the foreground), and click **Lattice → Lattice Construction → `Reset View`** to re-center.
 - **Keyboard walking:** Press number keys `1`–`5` (up to `9` for higher $n$-gons) to step across the numbered edge of the currently selected tile.
-- **CA playback:** Click `▶ Play` (or press `Space`) to run, `Step` (or press `n`) to advance one generation, and `Reset` to clear to `gen: 0`.
-- **Live readouts:** Watch `gen:`, `population:`, and `by sheet:` at the bottom of the **Cellular Automaton** section, and `fieldInfo` under **Lattice**.
-- **Note on randomness:** Clicking `Random fill` in the browser uses fresh random draws each time, so exact cell counts vary slightly from run to run, while the qualitative regimes below (extinction, period-4 ecology, 100% active cyclic waves, sheet-flow freeze vs. pulse) occur reliably every time.
+- **Live readouts:** Watch `gen · pop` in the top HUD, `gen`, `population`, and `by sheet` in **CA → CA Statistics**, `Algebraic Field & Fiber` in **Lattice**, and `Selected Tile` / `Walk History` in **Inspector**.
+- **Note on randomness:** Clicking `Random fill` in **CA → Seeding & Painting** uses fresh random draws each time, so exact cell counts vary slightly from run to run, while the qualitative regimes below (extinction, period-4 ecology, 100% active cyclic waves, sheet-flow freeze vs. pulse) occur reliably every time.
 
 ---
 
@@ -34,31 +35,31 @@ Then open `http://localhost:8080/quadratics/pentagon/index.html` in your browser
 
 **Goal:** Learn to walk across sheets of the pentagon lattice and discover why the default single-cell CA seed dies on its very first step.
 
-**Starting Setup:** Reload the page (or click `Rebuild Lattice` with defaults):
+**Starting Setup:** Reload the page (or open **`⚙ Settings`**, dock it with `◧`, and click **Lattice → `Rebuild Lattice`** with defaults):
 
-| Control | Value |
+| Control (Tab → Section) | Value |
 | --- | --- |
-| `Polygon type:` | `Regular Pentagon (n=5)` |
-| `Radius (BFS depth):` | `3` |
-| `Rule family:` | `Life (B/S)` |
-| `Preset:` | `B2/S23 (Life-like)` |
-| `Show CA overlay` | Checked |
+| **Lattice → Lattice Construction → `Polygon type`** | `Regular Pentagon (n=5)` |
+| **Lattice → Lattice Construction → `Radius (BFS depth)`** | `3` |
+| **CA → Rules & Dynamics → `Rule family`** | `Life (B/S)` |
+| **CA → Rules & Dynamics → `Preset`** | `B2/S23 (Life-like)` |
+| **CA → Rules & Dynamics → `Show CA overlay`** | Checked |
 
 **Before You Run (Predict):**
 
 1. When you press key `1` to walk across edge `1` of the center pentagon, what will happen to the tile's sheet (`s0` vs. `s1`) and which tiles come to the foreground?
-1. Right now, `population: 1` (only the origin tile is alive under `B2/S23`). When you click `Step` once, will the pattern grow into a 5-petal star or vanish?
+1. Right now, `pop 1` (only the origin tile is alive under `B2/S23`). When you click `⏭ Step` in the top HUD once, will the pattern grow into a 5-petal star or vanish?
 
 **Steps:**
 
-1. Click on the canvas background (outside any input box) so keyboard shortcuts are active, then press `1`, then `2`, then `3`. Watch **Selected Tile** and **Walk History** on the right.
-1. Click `Step` (or press `n`) once and watch `population:` under **Cellular Automaton**.
-1. Now change `Radius (BFS depth):` to `4`, click `Rebuild Lattice`, click `Random fill` (leaving `Random density:` at `0.30`), and click `▶ Play`. Let it run for ~5 seconds (~40 generations).
+1. Open the **Inspector** tab in `⚙ Settings`, then click on the canvas background (outside any input box) so keyboard shortcuts are active and press `1`, then `2`, then `3`. Watch **Selected Tile** and **Walk History**.
+1. Click `⏭ Step` in the top HUD (or press `N`) once and watch `gen · pop` in the HUD (or `population` under **CA → CA Statistics**).
+1. Switch to the **Lattice** tab, change `Radius (BFS depth)` to `4`, click `Rebuild Lattice`, switch to the **CA** tab, click `Random fill` (leaving `Random density` at `0.30`), and click `▶ Play` in the top HUD. Let it run for ~5 seconds (~40 generations).
 
 **What to Observe:**
 
 - Every single edge key press (`1`, `2`, `3`) flips the selected tile's sheet `0 → 1 → 0 → 1`, swapping which translucent layer pops to the foreground.
-- On the default single origin seed, clicking `Step` drops `population:` immediately from `1` to `0`.
+- On the default single origin seed, clicking `⏭ Step` drops `pop` immediately from `1` to `0`.
 - At `Radius: 4` with `Random fill` (`0.30`), the cluster flickers brightly and prunes down within ~3–5 seconds into a small, crisp blinking oscillator (~10–15 live tiles, often period-2).
 
 **What Just Happened (Explain):**
@@ -66,8 +67,8 @@ Every edge of a regular pentagon connects an upright ($\uparrow$, `s0`) tile to 
 
 **Try This Next (Go Further):**
 
-- Click `Seed pattern:` → `Petal (5 nbrs only)` → `Apply`, then press `Step`. Does the 5-tile ring survive under `B2/S23`? Why or why not?
-- Uncheck `Tile center labels (sheet·orient)` and `Edge labels (1–5)` under **Labels** to get a clean, clutter-free view of the CA.
+- In **CA → Seeding & Painting**, set `Seed pattern` to `Petal (5 nbrs only)`, click `Apply`, then press `⏭ Step`. Does the 5-tile ring survive under `B2/S23`? Why or why not?
+- Open **Visuals → Labels** and uncheck `Tile center labels (sheet·orient)` and `Edge labels (1–5)` to get a clean, clutter-free view of the CA.
 
 ---
 
@@ -79,30 +80,30 @@ Every edge of a regular pentagon connects an upright ($\uparrow$, `s0`) tile to 
 
 **Starting Setup:**
 
-| Control | Value |
+| Control (Tab → Section) | Value |
 | --- | --- |
-| `Show CA overlay` | **Unchecked** |
-| `Color mode:` | `By sheet` |
-| `Radius (BFS depth):` | `4` |
-| `Tile center labels (sheet·orient)` | Unchecked |
-| `Edge labels (1–5)` | Unchecked |
+| **CA → Rules & Dynamics → `Show CA overlay`** | **Unchecked** |
+| **Visuals → Display → `Color mode`** | `By sheet` |
+| **Lattice → Lattice Construction → `Radius (BFS depth)`** | `4` |
+| **Visuals → Labels → `Tile center labels (sheet·orient)`** | Unchecked |
+| **Visuals → Labels → `Edge labels (1–5)`** | Unchecked |
 
 **Before You Run (Predict):**
 
 1. Which polygon will have **only 1 sheet** (`trivial`) and zero overlapping tiles: `Square (n=4)`, `Regular Pentagon (n=5)`, or `Regular Heptagon (n=7)`?
-1. When you check `Show only selected sheet` on the pentagon, roughly what fraction of the tiles will disappear?
+1. When you check **Visuals → Display → `Show only selected sheet`** on the pentagon, roughly what fraction of the tiles will disappear?
 
 **Steps:**
 
-1. Select `Polygon type:` → `Square (n=4)` (it rebuilds automatically). Read the `fieldInfo` box under **Lattice**.
-1. Switch `Polygon type:` → `Regular Pentagon (n=5)`. Notice the two distinct sheet colors overlapping.
-1. Check `Show only selected sheet` under **Display**, then uncheck it. Try switching `Color mode:` to `By depth` to see the concentric BFS shells.
-1. Switch `Color mode:` back to `By sheet`, then switch `Polygon type:` → `Regular Heptagon (n=7)` (keep `Radius: 4`—do not exceed `4` on heptagons).
+1. In the **Lattice** tab, select `Polygon type` → `Square (n=4)` (it rebuilds automatically). Read the **Algebraic Field & Fiber** box directly below.
+1. Switch `Polygon type` → `Regular Pentagon (n=5)`. Notice the two distinct sheet colors overlapping.
+1. Open **Visuals → Display**, check `Show only selected sheet`, then uncheck it. Try switching `Color mode` to `By depth` to see the concentric BFS shells.
+1. Switch `Color mode` back to `By sheet`, return to the **Lattice** tab, and switch `Polygon type` → `Regular Heptagon (n=7)` (keep `Radius: 4`—do not exceed `4` on heptagons).
 
 **What to Observe:**
 
-- **Square ($n=4$):** `fieldInfo` reports `Fiber / structure group: trivial (single sheet)`. Every square fits edge-to-edge with zero overlap.
-- **Pentagon ($n=5$):** `fieldInfo` reports `Base field: ℚ(√5)` and `Fiber / structure group: Z₂ (orientation cover, 2 sheets)`. Checking `Show only selected sheet` cleanly peels away ~half the tiles, revealing one non-overlapping-looking layer of $\uparrow$ pentagons.
+- **Square ($n=4$):** `Algebraic Field & Fiber` reports `Fiber / structure group: trivial (single sheet)`. Every square fits edge-to-edge with zero overlap.
+- **Pentagon ($n=5$):** `Algebraic Field & Fiber` reports `Base field: ℚ(√5)` and `Fiber / structure group: Z₂ (orientation cover, 2 sheets)`. Checking `Show only selected sheet` cleanly peels away ~half the tiles, revealing one non-overlapping-looking layer of $\uparrow$ pentagons.
 - **Heptagon ($n=7$):** Massive multi-layered rosette with 2 sheets and rapidly multiplying overlaps (`330` tiles in the exact graph).
 
 **What Just Happened (Explain):**
@@ -123,26 +124,26 @@ Only $n \in \{3, 4, 6\}$ divide $360^\circ$ evenly. For odd non-tiling polygons 
 
 **Starting Setup:**
 
-| Control | Value |
+| Control (Tab → Section) | Value |
 | --- | --- |
-| `Polygon type:` | `Regular Pentagon (n=5)` |
-| `Radius (BFS depth):` | `4` (click `Rebuild Lattice`) |
-| `Show CA overlay` | Checked |
-| `Rule family:` | `Parity (mod n)` |
-| `States:` | `3` |
-| `Speed (steps/sec):` | `4` |
+| **Lattice → Lattice Construction → `Polygon type`** | `Regular Pentagon (n=5)` |
+| **Lattice → Lattice Construction → `Radius (BFS depth)`** | `4` (click `Rebuild Lattice`) |
+| **CA → Rules & Dynamics → `Show CA overlay`** | Checked |
+| **CA → Rules & Dynamics → `Rule family`** | `Parity (mod n)` |
+| **CA → Rules & Dynamics → `States`** | `3` |
+| **CA → Rules & Dynamics → `Speed (steps/s)`** | `4` |
 
 **Before You Run (Predict):**
 
 1. Starting from a single live tile on Sheet 0 (`s0:1`), after 1 step of `Parity (mod n)`, how many live tiles will be on Sheet 0 and how many on Sheet 1?
-1. What will you see if you check `Show only selected sheet` while this pattern is running?
+1. What will you see if you check **Visuals → Display → `Show only selected sheet`** while this pattern is running?
 
 **Steps:**
 
-1. Click `Seed origin` under **Cellular Automaton**. Verify `gen: 0`, `population: 1`, `by sheet: s0:1`.
-1. Press `Step` (`n`) **five times slowly**, reading `by sheet:` after each step.
-1. Now click `▶ Play` and watch the wave expand and reflect off the boundary.
-1. While playing, check `Show only selected sheet` under **Display** for 3 seconds, then uncheck it.
+1. In **CA → Seeding & Painting**, click `Seed origin`, and expand **CA → CA Statistics**. Verify `gen: 0`, `population: 1`, `by sheet: s0:1`.
+1. Press `⏭ Step` (`N`) **five times slowly**, reading `by sheet:` after each step.
+1. Now click `▶ Play` in the top HUD and watch the wave expand and reflect off the boundary.
+1. While playing, switch to **Visuals → Display** and check `Show only selected sheet` for 3 seconds, then uncheck it.
 
 **What to Observe:**
 
@@ -168,14 +169,14 @@ Because every edge of the pentagon cover connects Sheet 0 to Sheet 1 (never Shee
 
 **Starting Setup:**
 
-| Control | Value |
+| Control (Tab → Section) | Value |
 | --- | --- |
-| `Polygon type:` | `Regular Pentagon (n=5)` |
-| `Radius (BFS depth):` | `4` (click `Rebuild Lattice`) |
-| `Show only selected sheet` | Unchecked |
-| `Rule family:` | `Life (B/S)` |
-| `Random density:` | `0.30` |
-| `Speed (steps/sec):` | `8` |
+| **Lattice → Lattice Construction → `Polygon type`** | `Regular Pentagon (n=5)` |
+| **Lattice → Lattice Construction → `Radius (BFS depth)`** | `4` (click `Rebuild Lattice`) |
+| **Visuals → Display → `Show only selected sheet`** | Unchecked |
+| **CA → Rules & Dynamics → `Rule family`** | `Life (B/S)` |
+| **CA → Seeding & Painting → `Random density`** | `0.30` |
+| **CA → Rules & Dynamics → `Speed (steps/s)`** | `8` |
 
 **Before You Run (Predict):**
 
@@ -211,15 +212,15 @@ Each pentagon has only 5 edge neighbors (and boundary tiles have fewer). At 30% 
 
 **Starting Setup:**
 
-| Control | Value |
+| Control (Tab → Section) | Value |
 | --- | --- |
-| `Polygon type:` | `Regular Pentagon (n=5)` |
-| `Radius (BFS depth):` | `4` (click `Rebuild Lattice`) |
-| `Rule family:` | `Cyclic (GH)` |
-| `States:` | `4` |
-| `Cyclic threshold:` | `1` |
-| `Random density:` | `0.50` |
-| `Speed (steps/sec):` | `8` |
+| **Lattice → Lattice Construction → `Polygon type`** | `Regular Pentagon (n=5)` |
+| **Lattice → Lattice Construction → `Radius (BFS depth)`** | `4` (click `Rebuild Lattice`) |
+| **CA → Rules & Dynamics → `Rule family`** | `Cyclic (GH)` |
+| **CA → Rules & Dynamics → `States`** | `4` |
+| **CA → Rules & Dynamics → `Cyclic threshold`** | `1` |
+| **CA → Seeding & Painting → `Random density`** | `0.50` |
+| **CA → Rules & Dynamics → `Speed (steps/s)`** | `8` |
 
 **Before You Run (Predict):**
 
@@ -243,7 +244,7 @@ In a Greenberg–Hastings cyclic automaton, state $(s+1) \bmod q$ recruits adjac
 
 **Try This Next (Go Further):**
 
-- Check `Click to paint cells (instead of selecting)`, click `Clear`, and try hand-painting a 4-tile cycle of states `1 → 2 → 3 → 0` around a vertex—can you build a manual wave generator?
+- Check **CA → Seeding & Painting → `Click to paint cells`**, click `Clear`, and try hand-painting a 4-tile cycle of states `1 → 2 → 3 → 0` around a vertex—can you build a manual wave generator?
 
 ---
 
@@ -255,14 +256,14 @@ In a Greenberg–Hastings cyclic automaton, state $(s+1) \bmod q$ recruits adjac
 
 **Starting Setup:**
 
-| Control | Value |
+| Control (Tab → Section) | Value |
 | --- | --- |
-| `Polygon type:` | `Regular Pentagon (n=5)` |
-| `Radius (BFS depth):` | `4` (click `Rebuild Lattice`) |
-| `Rule family:` | `Sheet-flow (anyonic)` |
-| `States:` | `4` |
-| `Random density:` | `0.30` |
-| `Speed (steps/sec):` | `6` |
+| **Lattice → Lattice Construction → `Polygon type`** | `Regular Pentagon (n=5)` |
+| **Lattice → Lattice Construction → `Radius (BFS depth)`** | `4` (click `Rebuild Lattice`) |
+| **CA → Rules & Dynamics → `Rule family`** | `Sheet-flow (anyonic)` |
+| **CA → Rules & Dynamics → `States`** | `4` |
+| **CA → Seeding & Painting → `Random density`** | `0.30` |
+| **CA → Rules & Dynamics → `Speed (steps/s)`** | `6` |
 
 **Before You Run (Predict):**
 
@@ -293,15 +294,15 @@ Even $n$-gons have a trivial 1-sheet cover ($s_j \equiv 0$), so adding neighbor 
 
 ## 3. Open-Ended Exploration Challenges
 
-1. **The 10-Step Vertex Loop Quest:** Set `Regular Pentagon (n=5)`, `Radius: 4`, `Show CA overlay: unchecked`, `Edge labels (1–5): checked`. Starting from the origin tile, use only keyboard edge keys (`1`–`5`) to walk around a single shared vertex until you return to tile `0`. Check **Walk History**—how many steps did it take, and what sheet did you land on? (Hint: $k_{\mathrm{close}}(5) = 10$!)
-1. **Hunt for a Pentagonal Still-Life vs. Oscillator:** Under `Life (B/S)` with `B2/S23` and `Click to paint cells`, can you hand-paint a small cluster of 4–6 tiles that survives forever without changing (a still-life) or blinks with period 2?
-1. **Pinwheel $\mathbb{Z}_4$ Windmill Tour:** Switch `Polygon type:` to `Pinwheel (Rectangle + Corner Triangle)` at `Radius: 2`. Try walking across edges `1`–`5`—notice which edge is marked *inactive* (the free hypotenuse!) and check `Hypotenuse → sheet transitions (visualisation)` to see how the 4-blade motif is organized.
+1. **The 10-Step Vertex Loop Quest:** Set **Lattice → `Regular Pentagon (n=5)`**, `Radius: 4`, **CA → `Show CA overlay`: unchecked**, **Visuals → Labels → `Edge labels (1–5)`: checked**. Starting from the origin tile, use only keyboard edge keys (`1`–`5`) to walk around a single shared vertex until you return to tile `0`. Check **Inspector → Walk History**—how many steps did it take, and what sheet did you land on? (Hint: $k_{\mathrm{close}}(5) = 10$!)
+1. **Hunt for a Pentagonal Still-Life vs. Oscillator:** Under **CA → `Life (B/S)`** with `B2/S23` and `Click to paint cells`, can you hand-paint a small cluster of 4–6 tiles that survives forever without changing (a still-life) or blinks with period 2?
+1. **Pinwheel $\mathbb{Z}_4$ Windmill Tour:** Switch **Lattice → `Polygon type`** to `Pinwheel (Rectangle + Corner Triangle)` at `Radius: 2`. Try walking across edges `1`–`5`—notice which edge is marked *inactive* (the free hypotenuse!) and check `Hypotenuse → sheet transitions (visualisation)` to see how the 4-blade motif is organized.
 
 ---
 
 ## 4. Troubleshooting & UI Tips
 
-- **The browser feels sluggish after raising `Radius`:** Non-tiling polygons ($n = 5, 7, 8, \dots$) grow exponentially in tile count. Keep `Radius` at `3` or `4` for $n = 5, 7$ in the browser; use the headless CLI (`node tools/cli.mjs run --engine exact --n 5 --radius 6`) for larger depths.
-- **I pressed `1`–`5` or `Space`, and nothing happened:** Keyboard shortcuts are ignored while a number box or dropdown has focus. Click once on the canvas background to return focus to the lattice.
-- **The canvas looks blank or too zoomed in/out:** Click `Reset View` under **Lattice** to automatically fit all tiles to the viewport.
-- **My CA seems invisible:** Make sure `Show CA overlay` is checked under **Cellular Automaton** and that `population:` is greater than `0` (click `Seed origin` or `Random fill`).
+- **The browser feels sluggish after raising `Radius`:** Non-tiling polygons ($n = 5, 7, 8, \dots$) grow rapidly in tile count. Keep `Radius (BFS depth)` at `3` or `4` for $n = 5, 7$ in the browser; use the headless CLI (`node tools/cli.mjs run --engine exact --n 5 --radius 6`) for larger depths.
+- **I pressed `1`–`5` or `Space`, and nothing happened:** Keyboard shortcuts are ignored while a number box, dropdown, or the `Filter settings…` search box has focus. Click once on the canvas background to return focus to the lattice.
+- **The canvas looks blank or too zoomed in/out:** Open **`⚙ Settings` → Lattice → Lattice Construction** and click `Reset View` to automatically fit all tiles to the viewport.
+- **My CA seems invisible:** Make sure **CA → Rules & Dynamics → `Show CA overlay`** is checked and that `pop` in the top HUD is greater than `0` (click `Seed origin` or `Random fill` under **CA → Seeding & Painting**).

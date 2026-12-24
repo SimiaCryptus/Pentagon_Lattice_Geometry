@@ -57,23 +57,24 @@ You do not need graduate algebra or topology to explore this lab. Four simple me
 
 ## 3. Visual Vocabulary: Reading the Screen
 
-When you open `index.html`, the screen is split between the **interactive 2D canvas** (left) and the **collapsible control panel** (right).
+When you open `index.html`, the **interactive 2D canvas** fills the entire viewport with a minimal **floating HUD bar** across the top (`←`, `Pentagon Lattice Lab`, `▶ Play`, `⏭ Step`, `↺ Reset`, live `gen · pop` telemetry, and `⚙ Settings`). Press `S` or `,` (or click `⚙ Settings`) to open the centralized **Settings popup**, which can float over the canvas or dock to the right edge (`◧`) and organizes every control into five tabs: **Lattice**, **CA**, **Inspector**, **Visuals**, and **About** (press `H` to toggle a clean, hidden-HUD view).
 
-- **Polygons & Sheet Layering:** Tiles are grouped by sheet index (`s0`, `s1`, etc.). The **currently selected tile's sheet** is drawn on top at high opacity (default `0.92`), while tiles on **other sheets** are drawn underneath at lower opacity (default `0.28`). This makes overlapping pentagons readable instead of turning into an opaque smear.
-- **Color Modes (`Color mode` dropdown):**
+- **Polygons & Sheet Layering:** Tiles are grouped by sheet index (`s0`, `s1`, etc.). The **currently selected tile's sheet** is drawn on top at high opacity (default `0.92`, controlled by **Visuals → Display → `Selected sheet α`**), while tiles on **other sheets** are drawn underneath at lower opacity (default `0.28`, **`Other sheets α`**). This makes overlapping pentagons readable instead of turning into an opaque smear.
+- **Color Modes (Visuals → Display → `Color mode`):**
   - `By sheet`: Distinct hues for each sheet (`s0` vs. `s1`).
   - `By orientation σ (↑/↓ bipartition)`: Highlights the $\uparrow$ vs. $\downarrow$ checkerboard directly.
   - `By depth`: Colors tiles by their BFS hop distance $d \in \{0, \dots, R\}$ from the origin—ideal for seeing concentric shells.
   - `Flat`: Uniform fill color so CA overlays or borders stand out.
-- **Tile Center Labels (`s·orient`):** Shown at each tile's centroid (e.g., `0·0` means sheet `0`, orientation frame `0`). You can also toggle `Show depth on tile` or `Show tile index`.
-- **Edge Labels (`1–5` or `1–n`):** Small numbers placed just inside each edge of the selected tile. Pressing that number key (`1`–`9`) on your keyboard walks across that edge to the neighboring tile.
-- **Selection Glow & Neighbor Link Dashes:** The selected tile has a bright outline glow, and dashed lines connect its centroid to the centroids of its in-lattice edge neighbors.
-- **Origin Crosshair:** Faint crosshair marking $(0, 0)$ in world coordinates.
-- **CA Overlay:** When `Show CA overlay` is enabled, live cells (state $> 0$) glow brightly while dead cells (state $0$) fade back (`caDeadAlphaSel = 0.20`, `caDeadAlphaOther = 0.06`), making waves, blinkers, and sheet-hopping patterns pop against the dark background.
-- **Side-Panel Live Readouts:**
-  - `fieldInfo` box (under **Lattice**): Displays the algebraic coordinate field (e.g., $\mathbb{Q}(\sqrt{5})$ for $n=5$), fiber group (`Z₂` vs. `trivial`), and tiling summary.
-  - `caStats` box (under **Cellular Automaton**): Live generation counter (`gen`), total non-zero cell count (`population`), and per-sheet breakdown (`by sheet`, e.g., `s0:12  s1:15`).
-  - **Selected Tile** & **Walk History**: Shows the selected tile's index, sheet, orientation, depth, centroid, neighbors, and a numbered log of every edge step you have taken.
+- **Tile Center Labels (`sheet·orient`):** Shown at each tile's centroid (e.g., `0·0` means sheet `0`, orientation frame `0`). Toggle `Tile center labels (sheet·orient)`, `Show depth on tile`, or `Show tile index` under **Visuals → Labels**.
+- **Edge Labels (`1–5` or `1–n`):** Small numbers placed just inside each edge of the selected tile (toggled under **Visuals → Labels → `Edge labels (1–5)`**). Pressing that number key (`1`–`9`) on your keyboard walks across that edge to the neighboring tile.
+- **Selection Glow & Neighbor Link Dashes:** The selected tile has a bright outline glow, and dashed lines connect its centroid to the centroids of its in-lattice edge neighbors (configured under **Visuals → Selection**).
+- **Origin Crosshair:** Faint crosshair marking $(0, 0)$ in world coordinates (**Visuals → Display → `Show origin crosshair`**).
+- **CA Overlay:** When **CA → Rules & Dynamics → `Show CA overlay`** is enabled, live cells (state $> 0$) glow brightly while dead cells (state $0$) fade back (`caDeadAlphaSel = 0.20`, `caDeadAlphaOther = 0.06`), making waves, blinkers, and sheet-hopping patterns pop against the background.
+- **HUD & Settings Popup Live Readouts:**
+  - **Top Floating HUD (`#telemetry`):** Always-visible live `gen · pop` counter alongside `▶ Play`, `⏭ Step`, and `↺ Reset`.
+  - **`Algebraic Field & Fiber` (`#fieldInfo`, under Lattice):** Displays the algebraic coordinate field (e.g., $\mathbb{Q}(\sqrt{5})$ for $n=5$), fiber group (`Z₂` vs. `trivial`), and tiling summary.
+  - **`CA Statistics` (`#caStats`, under CA):** Live generation counter (`gen`), total non-zero cell count (`population`), and per-sheet breakdown (`by sheet`, e.g., `s0:12  s1:15`).
+  - **`Selected Tile` & `Walk History` (under Inspector):** Shows the selected tile's index, sheet, orientation, depth, centroid, neighbors, and a numbered log of every edge step you have taken.
 
 ---
 
@@ -147,9 +148,9 @@ The headless exact-arithmetic engine (`maxima/js_port/src/`) builds the same ref
 
 ### 4.6 Code vs. Prose: Honest Discrepancies to Know
 
-Older prose in `README.md`, `entry.json`, and `index.html`'s "About" panel reflects earlier drafts of the project. Here is what the live code actually does today:
+Historical design notes (`docs/idea.md`, `docs/analysis.md`), `entry.json`, and `index.html`'s **About** tab contain wording from earlier drafts of the project. Here is what the live code actually does today (also reconciled in [README.md](../../README.md) and [docs/paper.md](../paper.md)):
 
-1. **$\mathbb{Z}_2$ Orientation Cover, Not Spinor $\mathbb{Z}_5/\mathbb{Z}_{10}$ Holonomy:** `README.md` and `entry.json` describe a spinor-like $4\pi$ double-pass loop holonomy. Per the normative correction in `docs/sheet_fix.md`, both the web UI and the exact CLI implement the **$\mathbb{Z}_2$ orientation cover** (2 sheets for odd $n$, 1 sheet for even $n$), where the 10-step pentagon vertex loop has **trivial holonomy ($0$)**. (Legacy cocycle modes like `signed3` remain available in the CLI via `--tau-mode` for controlled ablation comparisons.)
+1. **$\mathbb{Z}_2$ Orientation Cover, Not Spinor $\mathbb{Z}_5/\mathbb{Z}_{10}$ Holonomy:** Early notes (`docs/idea.md`, `entry.json`) describe a spinor-like $4\pi$ double-pass loop holonomy. Per the normative correction in `docs/sheet_fix.md`, both the web UI and the exact CLI implement the **$\mathbb{Z}_2$ orientation cover** (2 sheets for odd $n$, 1 sheet for even $n$), where the 10-step pentagon vertex loop has **trivial holonomy ($0$)**. (Legacy cocycle modes like `signed3` remain available in the CLI via `--tau-mode` for controlled ablation comparisons.)
 1. **Floating-Point Web UI vs. Exact Cyclotomic CLI:** The "About" panel in `index.html` mentions exact $\mathbb{Q}(\sqrt{5}, S)$ arithmetic, and `js/field.js` / `js/geometry.js` exist in the repository, but `js/main.js` calls `js/ngon.js:buildNgonLattice`, which uses `Float64` trigonometry with $10^{-7}$ centroid snapping for all $n$. True exact integer arithmetic runs in the CLI (`--engine exact`, powered by `maxima/js_port/src/math/cyclotomic.js`).
 1. **Orient-Tagged Keys in Web Lab:** Because `js/ngon.js:tileKey` includes the vertex-labeling frame `orient`, a tile visited along two paths that arrive with different edge numberings can create extra vertices in the web graph compared to the exact cyclotomic graph (for example, at $n = 4, R = 3$, the exact graph has $N = 25$ tiles while the web graph has $N = 37$ tiles over the same $25$ centroids).
 1. **Sierpiński & Pinwheel Graph Topologies:** In the web UI, `Sierpiński Triangle` builds a **parent-to-child 3-ary tree** (not the vertex-contact Sierpiński gasket graph), and `Pinwheel` builds **disconnected 4-blade windmill cycles** rather than an inter-windmill planar tiling.
@@ -159,47 +160,70 @@ Older prose in `README.md`, `entry.json`, and `index.html`'s "About" panel refle
 
 ## 5. Control Panel Decoded
 
-Every control below matches the exact label and DOM element in `index.html` and `js/main.js`.
+Every control below matches the exact tab, section, label, and DOM element in `index.html` and `js/main.js`. Click **`⚙ Settings`** (or press `S` / `,`) to open the popup; use the top search bar (`Filter settings…`) to jump directly to any control, or click `◧` to dock the popup to the right edge.
 
-### Lattice
+### Top Floating HUD & Shortcuts
+
+| UI Label / Shortcut | Code Name / ID | Action |
+| --- | --- | --- |
+| `▶ Play` / `⏭ Step` / `↺ Reset` | `#caPlay`, `#caStep`, `#caReset` | Starts/pauses CA playback (`Space`), advances 1 generation (`N`), or resets CA to generation `0`. |
+| `gen 0 · pop 0` | `#telemetry` | Live generation and population telemetry readout. |
+| `⚙ Settings` / `◧` Dock / `✕` Close | `#btn-settings`, `#btn-dock`, `#btn-close-settings` | Opens/closes the settings popup (`S` or `,`), docks it beside the canvas, or dismisses it. |
+| **Canvas & Keyboard** | Drag / scroll / pinch / click; `1`–`9`, `Space`, `N`, `S`/`,`, `H`, double-click slider | Drag to pan, scroll/pinch to zoom, click to select (or paint), press `1`–`9` to walk across numbered edges, `H` to toggle clean HUD, double-click any slider to reset its default. |
+
+### Lattice Tab (`Lattice Construction` & `Algebraic Field & Fiber`)
 
 | UI Label | Code Name / ID | Default & Range | What Turning It Up / Down Does |
 | --- | --- | --- | --- |
-| `Polygon type:` | `#polyType` | `Regular Pentagon (n=5)` (10 presets + `Pinwheel` injected by `main.js`) | Switches between regular $n$-gons ($3,4,5,6,7,8,10,12$, custom $3\text{--}24$), `Pinwheel`, and `Sierpiński Triangle`. Auto-rebuilds. |
-| `Custom n:` | `#customN` | `7` (`3..24`) | Shown when `Custom n-gon…` is selected; sets polygon side count $n$. |
-| `Sierpiński depth:` | `#sierpinskiDepth` | `4` (`1..7`) | Shown in Sierpiński mode; sets IFS recursion depth ($\frac{3^{D+1}-1}{2}$ triangles). |
+| `Polygon type` | `#polyType` | `Regular Pentagon (n=5)` (10 presets + `Pinwheel` injected by `main.js`) | Switches between regular $n$-gons ($3,4,5,6,7,8,10,12$, custom $3\text{--}24$), `Pinwheel`, and `Sierpiński Triangle`. Auto-rebuilds. |
+| `Custom n` | `#customN` | `7` (`3..24`) | Shown when `Custom n-gon…` is selected; sets polygon side count $n$. |
+| `Sierpiński depth` | `#sierpinskiDepth` | `4` (`1..7`) | Shown in Sierpiński mode; sets IFS recursion depth ($\frac{3^{D+1}-1}{2}$ triangles). |
 | `Pinwheel options` (`a`, `b`, `c`, `Hypotenuse → sheet transitions`) | `#pinwheelA/B/C`, `#pinwheelHypSheets` | `a=2, b=1, c=1`, `false` (`0.5..6`, step `0.5`) | Shown in Pinwheel mode; adjusts blade rectangle ($a \times b$) and corner triangle leg ($c$). |
-| `Radius (BFS depth):` | `#radius` | `3` (`0..12`) | Controls hop depth $R_{\mathrm{BFS}}$ from origin. Larger $R$ grows tile count rapidly for non-tiling $n \ge 5$ (keep $R \le 5$ for snappy browser rendering on $n = 5, 7$). |
-| `Sheet group:` | `#group` | `Z₂ (orientation cover)` | Fixed to $\mathbb{Z}_2$ per `docs/sheet_fix.md` (odd $n \to 2$ sheets, even $n \to 1$ sheet). |
+| `Radius (BFS depth)` | `#radius` | `3` (`0..12`) | Controls hop depth $R_{\mathrm{BFS}}$ from origin. Larger $R$ grows tile count rapidly for non-tiling $n \ge 5$ (keep $R \le 5$ for snappy browser rendering on $n = 5, 7$). |
+| `Sheet group` | `#group` | `Z₂ (orientation cover)` | Fixed to $\mathbb{Z}_2$ per `docs/sheet_fix.md` (odd $n \to 2$ sheets, even $n \to 1$ sheet). |
 | `Rebuild Lattice` / `Reset View` | `#rebuild`, `#reset-view` | Buttons | Reconstructs the lattice at the current radius/type, or re-centers and fits the camera. |
+| `Algebraic Field & Fiber` | `#fieldInfo` | Readout | Shows the base algebraic number field (e.g., $\mathbb{Q}(\sqrt{5})$), fiber group, and vertex-packing summary. |
 
-### Display, Labels & Selection
-
-| UI Label | Code Name / ID | Default & Range | What Turning It Up / Down Does |
-| --- | --- | --- | --- |
-| `Color mode:` | `#colorMode` | `By sheet` (`sheet`, `orient`, `depth`, `flat`) | Changes what property drives tile fill color. |
-| `Palette:` | `#palette` | `HSL rainbow` (`hsl`, `warm`, `cool`, `mono`) | Switches color theme. |
-| `Selected sheet opacity:` / `Other sheets opacity:` | `#alphaSel`, `#alphaOther` | `0.92` / `0.28` (`0.00..1.00`) | Controls transparency of the active sheet vs. background sheets. Lowering `Other sheets opacity` isolates one layer cleanly. |
-| `Saturation:` / `Lightness:` / `Border width:` | `#sat`, `#light`, `#border` | `60` / `56` / `1.3` | Adjusts color vividness, brightness, and polygon outline thickness. |
-| `Fill tiles` / `Stroke borders` / `Show only selected sheet` / `Show origin crosshair` / `Background gradient` | `#fillTiles`, `#strokeTiles`, `#onlySelSheet`, `#originGuide`, `#bgGradient` | Checkboxes | Toggle fills, outlines, single-sheet isolation (`Show only selected sheet`), origin crosshair, and background gradient. |
-| `Tile center labels (sheet·orient)` / `Edge labels (1–5)` / `Show depth on tile` / `Show tile index` / `Labels on all sheets` / `Label size:` | `#tileLabels`, `#edgelabels`, `#depthLabels`, `#indexLabels`, `#labelsAllSheets`, `#labelSize` | Checked: center & edge; size `10` (`6..20`) | Controls text overlays on tiles. Turn off center/edge labels at higher radii ($R \ge 4$) for cleaner CA visuals. |
-| `Selection glow` / `Neighbor link dashes` / `Glow strength:` | `#showSelGlow`, `#showNeighborLinks`, `#glow` | Checked, `14` (`0..40`) | Highlights the currently selected tile and draws dashed lines to its graph neighbors. |
-
-### Cellular Automaton & Interaction
+### CA Tab (`Rules & Dynamics`, `Seeding & Painting`, `CA Statistics`)
 
 | UI Label | Code Name / ID | Default & Range | What Turning It Up / Down Does |
 | --- | --- | --- | --- |
 | `Show CA overlay` | `#caOverlay` | Checked | Dims dead cells and highlights live CA states on the lattice. |
-| `Rule family:` | `#caFamily` | `Life (B/S)` (8 families) | Selects `life`, `parity`, `cyclic`, `majority`, `threshold`, `diffusion`, `sheetflow`, or `xor`. |
-| `B/S rule:` / `Preset:` | `#caLifeRule`, `#caLifePreset` | `B2/S23` (18 presets) | Shown for `Life (B/S)`; sets birth/survival neighbor counts (e.g., `B1/S12`, `B2/S12`, `B3/S23`). |
-| `States:` | `#caNumStates` | `2` (`2..16`) | Number of discrete cell states $q$. Crucial for `cyclic` (try `4`–`6`), `parity`, `diffusion`, and `sheetflow`. |
-| `Cyclic threshold:` | `#caThreshold` | `1` (`1..5`) | Shown for `Cyclic (GH)`; minimum advancing neighbors needed to trigger a cell. |
-| `▶ Play` / `Step` / `Reset` | `#caPlay`, `#caStep`, `#caReset` | Buttons (also `Space`, `n`) | Starts/pauses animation, advances 1 generation, or clears CA to generation 0. |
+| `Rule family` | `#caFamily` | `Life (B/S)` (8 families) | Selects `life`, `parity`, `cyclic`, `majority`, `threshold`, `diffusion`, `sheetflow`, or `xor`. |
+| `B/S rule` / `Preset` | `#caLifeRule`, `#caLifePreset` | `B2/S23` (18 presets) | Shown for `Life (B/S)`; sets birth/survival neighbor counts (e.g., `B1/S12`, `B2/S12`, `B3/S23`). |
+| `States` | `#caNumStates` | `2` (`2..16`) | Number of discrete cell states $q$. Crucial for `cyclic` (try `4`–`6`), `parity`, `diffusion`, and `sheetflow`. |
+| `Cyclic threshold` | `#caThreshold` | `1` (`1..5`) | Shown for `Cyclic (GH)`; minimum advancing neighbors needed to trigger a cell. |
+| `Speed (steps/s)` | `#caSpeed` | `8` (`1..60`) | Sets CA animation playback speed in generations per second. |
 | `Seed origin` / `Random fill` / `Clear` | `#caSeedPoint`, `#caSeedRand`, `#caClear` | Buttons | Seeds the selected tile, fills randomly at `Random density`, or clears all cells. |
-| `Seed pattern:` + `Apply` | `#caSeedShape`, `#caSeedShapeApply` | `Single (origin)` (`single`, `pair`, `triple`, `petal`, `all5`, `ring`, `line`) | Seeds a structured geometric motif centered on the selected tile. |
-| `Random density:` / `Speed (steps/sec):` | `#caDensity`, `#caSpeed` | `0.30` (`0.00..1.00`) / `8` (`1..60`) | Sets random-fill live probability $\rho_0$ and animation playback speed. |
-| `Click to paint cells (instead of selecting)` | `#caPaintMode` | Unchecked | Clicking a tile cycles its CA state instead of selecting it for inspection. |
-| **Canvas & Keyboard** | Mouse drag / wheel / click; keys `1`–`9`, `Space`, `n` | Interactive | Drag to pan, scroll to zoom, click to select (or paint), press `1`–`9` to walk across numbered edges, `Space` to play/pause CA, `n` to single-step. |
+| `Seed pattern` + `Apply` | `#caSeedShape`, `#caSeedShapeApply` | `Single (origin)` (`single`, `pair`, `triple`, `petal`, `all5`, `ring`, `line`) | Seeds a structured geometric motif centered on the selected tile. |
+| `Random density` | `#caDensity` | `0.30` (`0.00..1.00`) | Sets random-fill live probability $\rho_0$. |
+| `Click to paint cells` | `#caPaintMode` | Unchecked | Clicking a tile cycles its CA state instead of selecting it for inspection. |
+| `CA Statistics` (`gen`, `population`, `by sheet`) | `#caStats` | Readout | Live generation counter, total live cells, and per-sheet population split. |
+
+### Inspector Tab (`Selected Tile` & `Walk History`)
+
+| UI Label | Code Name / ID | Purpose |
+| --- | --- | --- |
+| `Selected Tile` | `#tile-info` | Displays the selected tile's index, sheet, orientation, BFS depth, centroid coordinates, and neighbor indices. |
+| `Walk History` + `Clear` | `#walk-history`, `#clear-history` | Numbered log of every edge step taken with keyboard keys `1`–`9` (useful for counting closed loops). |
+
+### Visuals Tab (`Display`, `Color Theme`, `Labels`, `Selection`)
+
+| UI Label | Code Name / ID | Default & Range | What Turning It Up / Down Does |
+| --- | --- | --- | --- |
+| `Color mode` | `#colorMode` | `By sheet` (`sheet`, `orient`, `depth`, `flat`) | Changes what property drives tile fill color. |
+| `Palette` | `#palette` | `HSL rainbow` (`hsl`, `warm`, `cool`, `mono`) | Switches tile fill color palette. |
+| `Selected sheet α` / `Other sheets α` | `#alphaSel`, `#alphaOther` | `0.92` / `0.28` (`0.00..1.00`) | Controls transparency of the active sheet vs. background sheets. Lowering `Other sheets α` isolates one layer cleanly. |
+| `Saturation` / `Lightness` / `Border width` | `#sat`, `#light`, `#border` | `60` / `56` / `1.3` | Adjusts color vividness, brightness, and polygon outline thickness. |
+| `Fill tiles` / `Stroke borders` / `Show only selected sheet` / `Show origin crosshair` / `Background gradient` | `#fillTiles`, `#strokeTiles`, `#onlySelSheet`, `#originGuide`, `#bgGradient` | Checkboxes | Toggle fills, outlines, single-sheet isolation (`Show only selected sheet`), origin crosshair, and background gradient. |
+| `Color Theme` | `#theme-menu` | Inline theme selector | Switches the app-wide UI color theme. |
+| `Tile center labels (sheet·orient)` / `Edge labels (1–5)` / `Show depth on tile` / `Show tile index` / `Labels on all sheets` / `Label size` | `#tileLabels`, `#edgelabels`, `#depthLabels`, `#indexLabels`, `#labelsAllSheets`, `#labelSize` | Checked: center & edge; size `10` (`6..20`) | Controls text overlays on tiles. Turn off center/edge labels at higher radii ($R \ge 4$) for cleaner CA visuals. |
+| `Selection glow` / `Neighbor link dashes` / `Glow strength` | `#showSelGlow`, `#showNeighborLinks`, `#glow` | Checked, `14` (`0..40`) | Highlights the currently selected tile and draws dashed lines to its graph neighbors. |
+
+### About Tab & Popup Footer
+
+- **About Tab:** Contains a quick `About` note, `Controls & Shortcuts` cheat sheet, an embedded `Docs` reader, and `Further Reading` links to the Companion Page, Background & Learning Guide, Research Paper & Results, Narrated Demo Video Series, and [Mathematical Glossary](../../../../glossary/index.html).
+- **Popup Footer:** `↺ Defaults` restores default parameters; `🔗 Share ▾` copies a shareable state link; `{ } JSON ▾` imports or exports full configuration JSON (`Ctrl/⌘+V` pastes directly).
 
 ---
 
