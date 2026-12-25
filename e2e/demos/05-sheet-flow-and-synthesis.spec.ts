@@ -1,10 +1,13 @@
 import { expect, test } from "@playwright/test";
 import {
   blockExternalCdn,
+  closeSettings,
+  demoClick,
   demoSelect,
   demoSetCheckbox,
   demoSetInput,
   installDemoCursor,
+  readCAStats,
   seedDeterministicRandom,
   setupEpisode,
   showIntroSplash,
@@ -76,16 +79,18 @@ test.describe("Episode 05 — Sheet-Flow: Making Topology Visible", () => {
     await demoSetCheckbox(page, page.locator("#tileLabels"), false, false);
     await demoSetCheckbox(page, page.locator("#edgelabels"), false, false);
     await demoSetInput(page, page.locator("#radius"), 4, false);
-    await page.locator("#rebuild").click();
+    await demoClick(page, page.locator("#rebuild"), false, 0);
+    await closeSettings(page, false);
     await waitForRender(page);
 
     await narrator.speakDuring(page, NARRATION.pentagon, async () => {
       await demoSelect(page, page.locator("#caFamily"), "sheetflow", paced);
       await demoSetInput(page, page.locator("#caNumStates"), 4, paced);
+      await closeSettings(page, paced);
       await seedDeterministicRandom(page, 0.3, 20250101);
       await stepCA(page, 25, paced, 130);
     });
-    const sfPentPop = Number(await page.locator("#caPop").textContent());
+    const sfPentPop = (await readCAStats(page)).pop;
     expect(sfPentPop).toBeGreaterThanOrEqual(100);
     await demo.capture(
       page,
@@ -96,9 +101,10 @@ test.describe("Episode 05 — Sheet-Flow: Making Topology Visible", () => {
     let sqPopBefore = "";
     await narrator.speakDuring(page, NARRATION.square, async () => {
       await demoSelect(page, page.locator("#polyType"), "square", paced);
+      await closeSettings(page, paced);
       await waitForRender(page);
       await seedDeterministicRandom(page, 0.3, 20250101);
-      sqPopBefore = (await page.locator("#caPop").textContent()) ?? "";
+      sqPopBefore = String((await readCAStats(page)).pop);
       await stepCA(page, 25, paced, 100);
     });
     await expect(page.locator("#caGen")).toHaveText("25");
@@ -110,6 +116,7 @@ test.describe("Episode 05 — Sheet-Flow: Making Topology Visible", () => {
     );
 
     await demoSelect(page, page.locator("#polyType"), "pentagon", false);
+    await closeSettings(page, false);
     await waitForRender(page);
     await seedDeterministicRandom(page, 0.3, 20250101);
     await stepCA(page, 25, false);

@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import {
   blockExternalCdn,
+  closeSettings,
   demoSelect,
   demoSetCheckbox,
   demoSetInput,
@@ -77,6 +78,7 @@ test.describe("Episode 02 — Flat Tilings vs. Overlapping Covers", () => {
       await demoSetCheckbox(page, page.locator("#edgelabels"), false, paced);
       await demoSetInput(page, page.locator("#radius"), 4, paced);
       await demoSelect(page, page.locator("#polyType"), "square", paced);
+      await closeSettings(page, paced);
       await waitForRender(page);
     });
     await expect(page.locator("#fieldInfo")).toContainText("trivial (single sheet)");
@@ -88,6 +90,7 @@ test.describe("Episode 02 — Flat Tilings vs. Overlapping Covers", () => {
 
     await narrator.speakDuring(page, NARRATION.pentagon, async () => {
       await demoSelect(page, page.locator("#polyType"), "pentagon", paced);
+      await closeSettings(page, paced);
       await waitForRender(page);
     });
     await expect(page.locator("#fieldInfo")).toContainText("Z₂ (orientation cover, 2 sheets)");
@@ -99,6 +102,7 @@ test.describe("Episode 02 — Flat Tilings vs. Overlapping Covers", () => {
 
     await narrator.speakDuring(page, NARRATION.layers, async () => {
       await demoSetCheckbox(page, page.locator("#onlySelSheet"), true, paced);
+      await closeSettings(page, paced);
       if (paced) await page.waitForTimeout(1000);
     });
     await demo.capture(
@@ -109,6 +113,7 @@ test.describe("Episode 02 — Flat Tilings vs. Overlapping Covers", () => {
 
     await demoSetCheckbox(page, page.locator("#onlySelSheet"), false, paced);
     await demoSelect(page, page.locator("#colorMode"), "depth", paced);
+    await closeSettings(page, paced);
     await waitForRender(page);
     await demo.capture(
       page,
@@ -119,6 +124,7 @@ test.describe("Episode 02 — Flat Tilings vs. Overlapping Covers", () => {
     await narrator.speakDuring(page, NARRATION.heptagon, async () => {
       await demoSelect(page, page.locator("#colorMode"), "sheet", paced);
       await demoSelect(page, page.locator("#polyType"), "heptagon", paced);
+      await closeSettings(page, paced);
       await waitForRender(page);
     });
     await demo.capture(

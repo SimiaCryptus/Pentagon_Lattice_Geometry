@@ -1,11 +1,13 @@
 import { expect, test } from "@playwright/test";
 import {
   blockExternalCdn,
+  closeSettings,
   demoClick,
   demoSelect,
   demoSetCheckbox,
   demoSetInput,
   installDemoCursor,
+  readCAStats,
   seedDeterministicRandom,
   setupEpisode,
   showIntroSplash,
@@ -77,11 +79,13 @@ test.describe("Episode 04 — Pentagonal Life & Excitable Waves", () => {
     await demoSetCheckbox(page, page.locator("#tileLabels"), false, false);
     await demoSetCheckbox(page, page.locator("#edgelabels"), false, false);
     await demoSetInput(page, page.locator("#radius"), 4, false);
-    await page.locator("#rebuild").click();
+    await demoClick(page, page.locator("#rebuild"), false, 0);
+    await closeSettings(page, false);
     await waitForRender(page);
 
     await narrator.speakDuring(page, NARRATION.conway, async () => {
       await demoSelect(page, page.locator("#caLifePreset"), "B3/S23", paced);
+      await closeSettings(page, paced);
       await seedDeterministicRandom(page, 0.3, 20250101);
       await stepCA(page, 20, paced, 130);
     });
@@ -94,10 +98,11 @@ test.describe("Episode 04 — Pentagonal Life & Excitable Waves", () => {
 
     await narrator.speakDuring(page, NARRATION.pentLife, async () => {
       await demoSelect(page, page.locator("#caLifePreset"), "B2/S12", paced);
+      await closeSettings(page, paced);
       await seedDeterministicRandom(page, 0.3, 20250101);
       await stepCA(page, 40, paced, 95);
     });
-    const b2s12Pop = Number(await page.locator("#caPop").textContent());
+    const b2s12Pop = (await readCAStats(page)).pop;
     expect(b2s12Pop).toBeGreaterThanOrEqual(35);
     await demo.capture(
       page,
@@ -108,10 +113,11 @@ test.describe("Episode 04 — Pentagonal Life & Excitable Waves", () => {
     await narrator.speakDuring(page, NARRATION.cyclic, async () => {
       await demoSelect(page, page.locator("#caFamily"), "cyclic", paced);
       await demoSetInput(page, page.locator("#caNumStates"), 4, paced);
+      await closeSettings(page, paced);
       await seedDeterministicRandom(page, 0.5, 20250101);
       await stepCA(page, 30, paced, 110);
     });
-    const cycPop = Number(await page.locator("#caPop").textContent());
+    const cycPop = (await readCAStats(page)).pop;
     expect(cycPop).toBeGreaterThanOrEqual(220);
     await demo.capture(
       page,

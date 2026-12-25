@@ -7,16 +7,17 @@ import { DemoReport } from "../demoReport";
 import { DemoNarrator } from "../narrator";
 import { createSplashHelpers } from "./splash";
 import {
-  demoClick,
-  demoSelect,
+  demoClick as uiDemoClick,
+  demoSelect as uiDemoSelect,
   demoType,
   installDemoCursor,
 } from "./uiMotion";
 
-export { demoClick, demoSelect, demoType, installDemoCursor };
+export { demoType, installDemoCursor };
 
 const PROJECT_NAME = "Pentagonal Lattice Geometry";
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
+const MATH_ROOT = path.resolve(REPO_ROOT, "..", "..");
 export const DEMO_ROOT = path.join(REPO_ROOT, "demo");
 export const SERIES_DIR = path.join(DEMO_ROOT, "series");
 
@@ -30,17 +31,25 @@ const MIME_TYPES: Record<string, string> = {
   ".png": "image/png",
   ".webp": "image/webp",
   ".jpg": "image/jpeg",
+  ".ico": "image/x-icon",
   ".md": "text/markdown; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
 };
 
 const splash = createSplashHelpers({
   brandLabel: "Pentagon Lattice Lab",
-  repoUrl: "https://math.cognotik.com/quadratics/pentagon/index.html",
-  installCmd: "cd quadratics/pentagon && python3 -m http.server 8000",
+  repoUrl: "https://math.cognotik.com/pentagon-lattice-geometry/explore/",
+  installCmd: "cd Math && python3 -m http.server 8000",
 });
 
 export const { showIntroSplash, showOutroSplash } = splash;
+
+export type SettingsTabId =
+  | "tab-lattice"
+  | "tab-ca"
+  | "tab-inspector"
+  | "tab-vis"
+  | "tab-about";
 
 interface StaticServer {
   url: string;
@@ -52,9 +61,9 @@ async function startStaticAppServer(): Promise<StaticServer> {
     const rawUrl = req.url ?? "/";
     const pathname = decodeURIComponent(rawUrl.split("?")[0] ?? "/");
     const rel = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
-    let filePath = path.resolve(REPO_ROOT, rel);
+    let filePath = path.resolve(MATH_ROOT, rel);
 
-    if (!filePath.startsWith(REPO_ROOT)) {
+    if (!filePath.startsWith(MATH_ROOT)) {
       res.writeHead(403);
       res.end("Forbidden");
       return;
@@ -86,7 +95,7 @@ async function startStaticAppServer(): Promise<StaticServer> {
   });
 
   const addr = server.address() as AddressInfo;
-  const url = `http://127.0.0.1:${addr.port}/`;
+  const url = `http://127.0.0.1:${addr.port}/experiments/pentagon/index.html`;
 
   return {
     url,
@@ -114,19 +123,152 @@ export async function waitForRender(page: Page): Promise<void> {
   );
 }
 
-/** Wait until window.__PENTAGON_LAB__ is initialized and canvas is painted. */
+/** Wait until window.__PENTAGON_LAB__, ExperimentUI, and the canvas are initialized. */
 export async function waitForLabReady(page: Page): Promise<void> {
   await page.waitForFunction(
     () => {
-      const lab = (window as unknown as {
+      const win = window as unknown as {
         __PENTAGON_LAB__?: { getState: () => { lattice?: { tiles?: unknown[] } } };
-      }).__PENTAGON_LAB__;
-      return !!lab && (lab.getState().lattice?.tiles?.length ?? 0) > 0;
+        ExperimentUI?: unknown;
+      };
+      const canvas = document.getElementById("lattice") as HTMLCanvasElement | null;
+      const rect = canvas?.getBoundingClientRect();
+      return (
+        !!win.__PENTAGON_LAB__ &&
+        !!win.ExperimentUI &&
+        (win.__PENTAGON_LAB__.getState().lattice?.tiles?.length ?? 0) > 0 &&
+        !!rect &&
+        rect.width > 0 &&
+        rect.height > 0
+      );
     },
     undefined,
     { timeout: 15_000 },
   );
   await waitForRender(page);
+}
+
+/** Open the centralized Settings popup if it is currently hidden. */
+export async function openSettings(page: Page, paced: boolean): Promise<void> {
+  const popup = page.locator(".exp-settings-popup");
+  if (await popup.isVisible()) return;
+  await uiDemoClick(page, page.locator("#btn-settings"), paced, 200);
+  await popup.waitFor({ state: "visible" });
+}
+
+/** Close the centralized Settings popup if it is currently visible. */
+export async function closeSettings(page: Page, paced: boolean): Promise<void> {
+  const popup = page.locator(".exp-settings-popup");
+  if (!(await popup.isVisible())) return;
+  await uiDemoClick(page, page.locator("#btn-close-settings"), paced, 180);
+  await popup.waitFor({ state: "hidden" });
+  await waitForRender(page);
+}
+
+/** Set the Settings popup dock mode ("float" or "right"). */
+export async function setSettingsDock(
+  page: Page,
+  mode: "float" | "right",
+  paced: boolean,
+): Promise<void> {
+  await openSettings(page, paced);
+  const current = await page.locator("#app").getAttribute("data-dock");
+  if (current === mode) return;
+  await uiDemoClick(page, page.locator("#btn-dock"), paced, 200);
+  await waitForRender(page);
+}
+
+/** Switch to a tab inside the Settings popup (opening Settings if needed). */
+export async function selectSettingsTab(
+  page: Page,
+  tabId: SettingsTabId,
+  paced: boolean,
+): Promise<void> {
+  await openSettings(page, paced);
+  const tab = page.locator(`#${tabId}`);
+  const selected = await tab.getAttribute("aria-selected");
+  if (selected === "true") return;
+  await uiDemoClick(page, tab, paced, 180);
+}
+
+/** Expand a collapsed `<details class="exp-section">` by its `data-section-id`. */
+export async function expandSection(
+  page: Page,
+  sectionId: string,
+  paced: boolean,
+): Promise<void> {
+  const section = page.locator(
+    `details.exp-section[data-section-id="${sectionId}"]`,
+  );
+  const isOpen = await section.evaluate((el) => (el as HTMLDetailsElement).open);
+  if (isOpen) return;
+  const summary = section.locator("summary.exp-section-summary");
+  await uiDemoClick(page, summary, paced, 180);
+}
+
+/**
+ * Ensure a control inside the Settings popup is visible by opening Settings,
+ * activating its containing `[role="tabpanel"]` tab, and expanding any collapsed
+ * `<details class="exp-section">` ancestor.
+ */
+export async function ensureControlVisible(
+  page: Page,
+  locator: Locator,
+  paced: boolean,
+): Promise<void> {
+  if (await locator.isVisible()) return;
+
+  const location = await locator.evaluate((el) => {
+    const inPopup = Boolean(el.closest(".exp-settings-popup"));
+    const tabPanel = el.closest('[role="tabpanel"]');
+    const tabId = tabPanel?.getAttribute("aria-labelledby") ?? null;
+    const closedSections: string[] = [];
+    let cur: Element | null = el;
+    while (cur) {
+      const details = cur.closest("details.exp-section");
+      if (!details) break;
+      if (!(details as HTMLDetailsElement).open) {
+        const sid = details.getAttribute("data-section-id");
+        if (sid) closedSections.unshift(sid);
+      }
+      cur = details.parentElement;
+    }
+    return { inPopup, tabId, closedSections };
+  });
+
+  if (location.inPopup) {
+    await openSettings(page, paced);
+    if (location.tabId) {
+      await selectSettingsTab(page, location.tabId as SettingsTabId, paced);
+    }
+    for (const sectionId of location.closedSections) {
+      await expandSection(page, sectionId, paced);
+    }
+  }
+  await locator.scrollIntoViewIfNeeded();
+}
+
+/** Click an element, automatically revealing it if it lives inside the Settings popup. */
+export async function demoClick(
+  page: Page,
+  locator: Locator,
+  paced: boolean,
+  postPauseMs = 340,
+): Promise<void> {
+  await ensureControlVisible(page, locator, paced);
+  await uiDemoClick(page, locator, paced, postPauseMs);
+}
+
+/** Select an option in a `<select>`, automatically revealing it inside Settings if needed. */
+export async function demoSelect(
+  page: Page,
+  locator: Locator,
+  value: string,
+  paced: boolean,
+  postPauseMs = 380,
+): Promise<void> {
+  await ensureControlVisible(page, locator, paced);
+  await uiDemoSelect(page, locator, value, paced, postPauseMs);
 }
 
 /** Set a number or range input visibly and dispatch input + change events. */
@@ -136,9 +278,10 @@ export async function demoSetInput(
   value: number | string,
   paced: boolean,
 ): Promise<void> {
+  await ensureControlVisible(page, locator, paced);
   await locator.scrollIntoViewIfNeeded();
   if (paced) {
-    await demoClick(page, locator, true, 200);
+    await uiDemoClick(page, locator, true, 200);
   }
   await locator.evaluate((el, val) => {
     const input = el as HTMLInputElement;
@@ -156,16 +299,50 @@ export async function demoSetCheckbox(
   checked: boolean,
   paced: boolean,
 ): Promise<void> {
+  await ensureControlVisible(page, locator, paced);
   await locator.scrollIntoViewIfNeeded();
   const isChecked = await locator.isChecked();
   if (isChecked !== checked) {
     if (paced) {
-      await demoClick(page, locator, true, 180);
+      await uiDemoClick(page, locator, true, 180);
     } else {
       await locator.setChecked(checked);
     }
     await waitForRender(page);
   }
+}
+
+/** Read live HUD telemetry (`gen X · pop Y`). */
+export async function readTelemetry(page: Page): Promise<{
+  gen: number;
+  pop: number;
+  raw: string;
+}> {
+  const raw = ((await page.locator("#telemetry").textContent()) ?? "").trim();
+  const match = raw.match(/gen\s+(\d+)\s*·\s*pop\s+(\d+)/i);
+  return {
+    gen: match ? Number(match[1]) : Number.NaN,
+    pop: match ? Number(match[2]) : Number.NaN,
+    raw,
+  };
+}
+
+/** Read CA stats from the CA Statistics elements (works even when Settings is closed). */
+export async function readCAStats(page: Page): Promise<{
+  gen: number;
+  pop: number;
+  bySheet: string;
+}> {
+  const [genText, popText, bySheetText] = await Promise.all([
+    page.locator("#caGen").textContent(),
+    page.locator("#caPop").textContent(),
+    page.locator("#caBySheet").textContent(),
+  ]);
+  return {
+    gen: Number((genText ?? "").trim()),
+    pop: Number((popText ?? "").trim()),
+    bySheet: (bySheetText ?? "").trim(),
+  };
 }
 
 /** Deterministically seed random CA state via window.__PENTAGON_LAB__. */

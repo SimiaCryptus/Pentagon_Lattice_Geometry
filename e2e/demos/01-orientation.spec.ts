@@ -1,9 +1,12 @@
 import { expect, test } from "@playwright/test";
 import {
   blockExternalCdn,
+  closeSettings,
   demoClick,
   demoSetInput,
   installDemoCursor,
+  readCAStats,
+  readTelemetry,
   seedDeterministicRandom,
   setupEpisode,
   showIntroSplash,
@@ -95,10 +98,10 @@ test.describe("Episode 01 — Welcome to the Pentagon Lattice Lab", () => {
 
     await narrator.speakDuring(page, NARRATION.extinct, async () => {
       const stepBtn = page.locator("#caStep");
-      await stepBtn.scrollIntoViewIfNeeded();
       await demoClick(page, stepBtn, paced, 220);
       await waitForRender(page);
     });
+    expect((await readTelemetry(page)).pop).toBe(0);
     await expect(page.locator("#caPop")).toHaveText("0");
     await demo.capture(
       page,
@@ -109,11 +112,12 @@ test.describe("Episode 01 — Welcome to the Pentagon Lattice Lab", () => {
     await narrator.speakDuring(page, NARRATION.baseline, async () => {
       await demoSetInput(page, page.locator("#radius"), 4, paced);
       await demoClick(page, page.locator("#rebuild"), paced, 200);
+      await closeSettings(page, paced);
       await waitForRender(page);
       await seedDeterministicRandom(page, 0.3, 5);
       await stepCA(page, 40, paced, 85);
     });
-    const pop4 = Number(await page.locator("#caPop").textContent());
+    const pop4 = (await readCAStats(page)).pop;
     expect(pop4).toBeGreaterThan(0);
     await demo.capture(
       page,

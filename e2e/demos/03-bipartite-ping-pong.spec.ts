@@ -1,11 +1,13 @@
 import { expect, test } from "@playwright/test";
 import {
   blockExternalCdn,
+  closeSettings,
   demoClick,
   demoSelect,
   demoSetCheckbox,
   demoSetInput,
   installDemoCursor,
+  readCAStats,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
@@ -79,6 +81,7 @@ test.describe("Episode 03 — Bipartite Sheet Ping-Pong", () => {
       await demoSelect(page, page.locator("#caFamily"), "parity", paced);
       await demoSetInput(page, page.locator("#caNumStates"), 3, paced);
       await demoClick(page, page.locator("#caSeedPoint"), paced, 180);
+      await closeSettings(page, paced);
       await waitForRender(page);
     });
     await expect(page.locator("#caBySheet")).toHaveText("s0:1");
@@ -98,7 +101,7 @@ test.describe("Episode 03 — Bipartite Sheet Ping-Pong", () => {
       await stepCA(page, 2, paced, 650);
     });
     await expect(page.locator("#caBySheet")).toHaveText(/^s0:\d+$/);
-    const gen4Text = await page.locator("#caBySheet").textContent();
+    const gen4Text = (await readCAStats(page)).bySheet;
     await demo.capture(
       page,
       "02-parity-gen4-s0",
@@ -107,10 +110,11 @@ test.describe("Episode 03 — Bipartite Sheet Ping-Pong", () => {
 
     await narrator.speakDuring(page, NARRATION.isolate, async () => {
       await demoSetCheckbox(page, page.locator("#onlySelSheet"), true, paced);
+      await closeSettings(page, paced);
       await stepCA(page, 1, paced, 700);
       await expect(page.locator("#caBySheet")).toHaveText(/^s1:\d+$/);
     });
-    const gen5Text = await page.locator("#caBySheet").textContent();
+    const gen5Text = (await readCAStats(page)).bySheet;
     await demo.capture(
       page,
       "03-isolated-dark-s1",
@@ -119,7 +123,7 @@ test.describe("Episode 03 — Bipartite Sheet Ping-Pong", () => {
 
     await stepCA(page, 1, paced, 700);
     await expect(page.locator("#caBySheet")).toHaveText(/^s0:\d+$/);
-    const gen6Text = await page.locator("#caBySheet").textContent();
+    const gen6Text = (await readCAStats(page)).bySheet;
     await demo.capture(
       page,
       "04-isolated-glow-s0",

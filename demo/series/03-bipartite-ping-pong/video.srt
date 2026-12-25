@@ -1,12 +1,12 @@
 1
-00:00:02,664 --> 00:00:12,664
+00:00:02,639 --> 00:00:12,639
 Because every edge of a pentagon flips orientation, the covering graph is strictly bipartite. A three-state parity rule makes that symmetry unmistakable.
 
 2
-00:00:13,400 --> 00:00:24,360
+00:00:19,431 --> 00:00:30,391
 Step once: Sheet zero goes completely dark, and all five neighbors light up on Sheet one. Step again: twenty-three cells bloom back on Sheet zero.
 
 3
-00:00:25,063 --> 00:00:35,223
+00:00:32,353 --> 00:00:42,513
 Now isolate the selected sheet while stepping. The entire fractal kaleidoscope flashes between glowing symmetry and total darkness on every alternating tick.
 

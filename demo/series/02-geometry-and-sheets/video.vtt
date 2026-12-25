@@ -1,18 +1,18 @@
 WEBVTT
 
 1
-00:00:02.662 --> 00:00:09.622
+00:00:02.644 --> 00:00:09.604
 Let us turn off the cellular automaton overlay and compare polygons at radius four, starting with the familiar square.
 
 2
-00:00:10.282 --> 00:00:19.242
+00:00:18.692 --> 00:00:27.652
 Ninety-degree corners divide three hundred sixty evenly, so squares form a single flat sheet with zero overlap. Now switch to pentagons.
 
 3
-00:00:19.913 --> 00:00:30.153
+00:00:28.929 --> 00:00:39.169
 Pentagons need ten tiles and three full turns to close a vertex, creating two overlapping sheets. Isolating one sheet peels away half the tiles cleanly.
 
 4
-00:00:33.080 --> 00:00:41.720
+00:00:47.554 --> 00:00:56.194
 Push to the regular heptagon, and fourteen tiles are needed per vertex. Overlap explodes into a dense canopy of hundreds of tiles.
 
