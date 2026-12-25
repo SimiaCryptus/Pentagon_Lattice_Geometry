@@ -1,16 +1,16 @@
 1
-00:00:02,644 --> 00:00:09,604
+00:00:02,697 --> 00:00:09,657
 Let us turn off the cellular automaton overlay and compare polygons at radius four, starting with the familiar square.
 
 2
-00:00:18,692 --> 00:00:27,652
+00:00:17,236 --> 00:00:26,196
 Ninety-degree corners divide three hundred sixty evenly, so squares form a single flat sheet with zero overlap. Now switch to pentagons.
 
 3
-00:00:28,929 --> 00:00:39,169
+00:00:27,342 --> 00:00:37,582
 Pentagons need ten tiles and three full turns to close a vertex, creating two overlapping sheets. Isolating one sheet peels away half the tiles cleanly.
 
 4
-00:00:47,554 --> 00:00:56,194
+00:00:44,273 --> 00:00:52,913
 Push to the regular heptagon, and fourteen tiles are needed per vertex. Overlap explodes into a dense canopy of hundreds of tiles.
 

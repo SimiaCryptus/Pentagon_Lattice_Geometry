@@ -1,18 +1,18 @@
 WEBVTT
 
 1
-00:00:02.992 --> 00:00:13.712
+00:00:02.745 --> 00:00:13.465
 Regular pentagons cannot tile the flat plane. Three leave a thirty-six degree gap, and four overlap. So we lift them onto two translucent sheets.
 
 2
-00:00:15.061 --> 00:00:23.861
+00:00:14.613 --> 00:00:23.413
 Press edge keys one, two, and three to walk across edges. Notice how every single step flips between Sheet zero and Sheet one.
 
 3
-00:00:25.335 --> 00:00:35.415
+00:00:24.557 --> 00:00:34.637
 The lab starts with one live cell under Life rule B2 S23. Step once, and the lone cell vanishes immediately for lack of neighbors.
 
 4
-00:00:36.777 --> 00:00:46.377
+00:00:35.817 --> 00:00:45.417
 Raise the radius to four, rebuild, and apply a thirty percent random fill. Watch the chaos prune down into a crisp period-two oscillator.
 

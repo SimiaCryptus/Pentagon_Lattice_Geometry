@@ -1,14 +1,14 @@
 WEBVTT
 
 1
-00:00:05.101 --> 00:00:17.341
+00:00:04.024 --> 00:00:16.264
 Conway's Game of Life, B3 S23, thrives on eight-neighbor square grids. On five-neighbor pentagons at thirty percent density, birth is too rare and it collapses to zero.
 
 2
-00:00:18.617 --> 00:00:30.777
+00:00:17.418 --> 00:00:29.578
 Lower the thresholds to Original Pentagonal Life, B2 S12. From the exact same seed, a thriving period-four ecology of fifty-six cells survives across both sheets.
 
 3
-00:00:32.626 --> 00:00:43.426
+00:00:30.733 --> 00:00:41.533
 Finally, switch to four-state Cyclic Greenberg-Hastings at fifty percent density. Random static instantly locks into vivid traveling waves sweeping every active tile.
 
