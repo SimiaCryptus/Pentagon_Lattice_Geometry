@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-orientation",
+  "title": "Episode 01 — Welcome to the Pentagon Lattice Lab",
+  "projectName": "Pentagonal Lattice Geometry",
+  "generatedAt": "2026-12-26T19:28:30.733Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 50.88,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 01 — Orientation & B2/S23 Baseline",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "note",
+          "text": "Explore the Z₂ orientation cover by walking across edges, see why a lone B2/S23 cell dies on step 1, and watch a radius-4 random fill settle into a period-2 oscillator."
+        },
+        {
+          "kind": "narration",
+          "text": "Regular pentagons cannot tile the flat plane. Three leave a thirty-six degree gap, and four overlap. So we lift them onto two translucent sheets."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Default Regular Pentagon (n=5, Radius 3) two-sheet covering cluster with origin selected on Sheet 0.",
+          "imageRelPath": "screenshots/01-01-initial-pentagon.webp",
+          "alt": "Default Regular Pentagon (n=5, Radius 3) two-sheet covering cluster with origin selected on Sheet 0.",
+          "config": {
+            "label": "Default Regular Pentagon (n=5, Radius 3) two-sheet covering cluster with origin selected on Sheet 0.",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Press edge keys one, two, and three to walk across edges. Notice how every single step flips between Sheet zero and Sheet one."
+        },
+        {
+          "kind": "screenshot",
+          "text": "After walking across edges 1, 2, and 3: every step alternates between Sheet 0 and Sheet 1.",
+          "imageRelPath": "screenshots/02-02-edge-walk.webp",
+          "alt": "After walking across edges 1, 2, and 3: every step alternates between Sheet 0 and Sheet 1.",
+          "config": {
+            "label": "After walking across edges 1, 2, and 3: every step alternates between Sheet 0 and Sheet 1.",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "The lab starts with one live cell under Life rule B2 S23. Step once, and the lone cell vanishes immediately for lack of neighbors."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Instant extinction: under B2/S23, a single live cell has 0 neighbors and vanishes on generation 1.",
+          "imageRelPath": "screenshots/03-03-default-extinction.webp",
+          "alt": "Instant extinction: under B2/S23, a single live cell has 0 neighbors and vanishes on generation 1.",
+          "config": {
+            "label": "Instant extinction: under B2/S23, a single live cell has 0 neighbors and vanishes on generation 1.",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Raise the radius to four, rebuild, and apply a thirty percent random fill. Watch the chaos prune down into a crisp period-two oscillator."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Radius 4 random fill (density 0.30, seed 5) under B2/S23 settles into a crisp surviving oscillator (pop: 4).",
+          "imageRelPath": "screenshots/04-04-period2-baseline.webp",
+          "alt": "Radius 4 random fill (density 0.30, seed 5) under B2/S23 settles into a crisp surviving oscillator (pop: 4).",
+          "config": {
+            "label": "Radius 4 random fill (density 0.30, seed 5) under B2/S23 settles into a crisp surviving oscillator (pop: 4).",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#r=4",
+            "autoplayUrl": "../../../index.html?autoplay=1#r=4",
+            "paramsDiff": {
+              "radius": 4
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "radius": 4
+              }
+            }
+          }
+        }
+      ],
+      "durationMs": 5890
+    }
+  ]
+}

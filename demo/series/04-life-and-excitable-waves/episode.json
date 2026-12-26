@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-life-and-excitable-waves",
+  "title": "Episode 04 — Pentagonal Life & Excitable Waves",
+  "projectName": "Pentagonal Lattice Geometry",
+  "generatedAt": "2026-12-26T19:28:57.061Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 47.04,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 04 — Pentagonal Life & Excitable Waves",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "note",
+          "text": "Contrast Conway's B3/S23 extinction with Original Pentagonal Life (B2/S12), then ignite 4-state Greenberg–Hastings excitable waves."
+        },
+        {
+          "kind": "narration",
+          "text": "Conway's Game of Life, B3 S23, thrives on eight-neighbor square grids. On five-neighbor pentagons at thirty percent density, birth is too rare and it collapses to zero."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Conway's B3/S23 on the 5-neighbor pentagon lattice (seed 20250101, density 0.30) collapses to total extinction (pop: 0).",
+          "imageRelPath": "screenshots/01-01-conway-collapse.webp",
+          "alt": "Conway's B3/S23 on the 5-neighbor pentagon lattice (seed 20250101, density 0.30) collapses to total extinction (pop: 0).",
+          "config": {
+            "label": "Conway's B3/S23 on the 5-neighbor pentagon lattice (seed 20250101, density 0.30) collapses to total extinction (pop: 0).",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#r=4&car=B3%2FS23&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#r=4&car=B3%2FS23&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "radius": 4,
+              "caLifeRule": "B3/S23",
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "radius": 4,
+                "caLifeRule": "B3/S23",
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Lower the thresholds to Original Pentagonal Life, B2 S12. From the exact same seed, a thriving period-four ecology of fifty-six cells survives across both sheets."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Original Pentagonal Life (B2/S12) from the exact same seed sustains a rich period-4 ecology (pop: 56).",
+          "imageRelPath": "screenshots/02-02-pentagonal-life.webp",
+          "alt": "Original Pentagonal Life (B2/S12) from the exact same seed sustains a rich period-4 ecology (pop: 56).",
+          "config": {
+            "label": "Original Pentagonal Life (B2/S12) from the exact same seed sustains a rich period-4 ecology (pop: 56).",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#r=4&car=B2%2FS12&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#r=4&car=B2%2FS12&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "radius": 4,
+              "caLifeRule": "B2/S12",
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "radius": 4,
+                "caLifeRule": "B2/S12",
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Finally, switch to four-state Cyclic Greenberg-Hastings at fifty percent density. Random static instantly locks into vivid traveling waves sweeping every active tile."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Greenberg–Hastings Cyclic CA (States: 4, density 0.50, seed 20250101): 100% active traveling waves (pop: 258).",
+          "imageRelPath": "screenshots/03-03-cyclic-waves.webp",
+          "alt": "Greenberg–Hastings Cyclic CA (States: 4, density 0.50, seed 20250101): 100% active traveling waves (pop: 258).",
+          "config": {
+            "label": "Greenberg–Hastings Cyclic CA (States: 4, density 0.50, seed 20250101): 100% active traveling waves (pop: 258).",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#r=4&caf=cyclic&car=B2%2FS12&cas=4&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#r=4&caf=cyclic&car=B2%2FS12&cas=4&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "radius": 4,
+              "caFamily": "cyclic",
+              "caLifeRule": "B2/S12",
+              "caNumStates": 4,
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "radius": 4,
+                "caFamily": "cyclic",
+                "caLifeRule": "B2/S12",
+                "caNumStates": 4,
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        }
+      ],
+      "durationMs": 7162
+    }
+  ]
+}

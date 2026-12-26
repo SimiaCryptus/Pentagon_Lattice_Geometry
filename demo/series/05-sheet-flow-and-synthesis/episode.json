@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "slug": "05-sheet-flow-and-synthesis",
+  "title": "Episode 05 — Sheet-Flow: Making Topology Visible",
+  "projectName": "Pentagonal Lattice Geometry",
+  "generatedAt": "2026-12-26T19:29:04.930Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 42.8,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 05 — Sheet-Flow: Making Topology Visible",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "note",
+          "text": "Run 4-state Sheet-flow on the 2-sheet pentagon cover (active period-4 pulse) vs. the 1-sheet square grid (completely frozen)."
+        },
+        {
+          "kind": "narration",
+          "text": "The Sheet-flow rule adds each live neighbor's sheet index to a tile's state modulo four. On the two-sheet pentagon cover, Sheet-one tiles act as steady batteries pumping Sheet zero."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Pentagon (n=5, Radius 4) under Sheet-flow (States: 4): Sheet-1 tiles pump Sheet-0 in a sustained period-4 pulse (pop: 148).",
+          "imageRelPath": "screenshots/01-01-sheetflow-pentagon.webp",
+          "alt": "Pentagon (n=5, Radius 4) under Sheet-flow (States: 4): Sheet-1 tiles pump Sheet-0 in a sustained period-4 pulse (pop: 148).",
+          "config": {
+            "label": "Pentagon (n=5, Radius 4) under Sheet-flow (States: 4): Sheet-1 tiles pump Sheet-0 in a sustained period-4 pulse (pop: 148).",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#r=4&caf=sheetflow&cas=4&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#r=4&caf=sheetflow&cas=4&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "radius": 4,
+              "caFamily": "sheetflow",
+              "caNumStates": 4,
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "radius": 4,
+                "caFamily": "sheetflow",
+                "caNumStates": 4,
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Now switch to the square lattice with the exact same rule and seed. Because squares live on a single sheet with index zero, every tile freezes completely."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Square (n=4, Radius 4) under the exact same Sheet-flow rule: single sheet (s=0) freezes every tile (gen: 25, pop unchanged at 24).",
+          "imageRelPath": "screenshots/02-02-sheetflow-square-frozen.webp",
+          "alt": "Square (n=4, Radius 4) under the exact same Sheet-flow rule: single sheet (s=0) freezes every tile (gen: 25, pop unchanged at 24).",
+          "config": {
+            "label": "Square (n=4, Radius 4) under the exact same Sheet-flow rule: single sheet (s=0) freezes every tile (gen: 25, pop unchanged at 24).",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#poly=square&r=4&caf=sheetflow&cas=4&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#poly=square&r=4&caf=sheetflow&cas=4&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "polyType": "square",
+              "radius": 4,
+              "caFamily": "sheetflow",
+              "caNumStates": 4,
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "polyType": "square",
+                "radius": 4,
+                "caFamily": "sheetflow",
+                "caNumStates": 4,
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "From angular deficits to bipartite ping-pong and topological sheet-flow, every regime is yours to explore in the live lab and hands-on experiments."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Pentagonal Lattice Geometry: geometry, covering-space topology, and cellular automata unified.",
+          "imageRelPath": "screenshots/03-03-synthesis-finale.webp",
+          "alt": "Pentagonal Lattice Geometry: geometry, covering-space topology, and cellular automata unified.",
+          "config": {
+            "label": "Pentagonal Lattice Geometry: geometry, covering-space topology, and cellular automata unified.",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#r=4&caf=sheetflow&cas=4&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#r=4&caf=sheetflow&cas=4&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "radius": 4,
+              "caFamily": "sheetflow",
+              "caNumStates": 4,
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "radius": 4,
+                "caFamily": "sheetflow",
+                "caNumStates": 4,
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        }
+      ],
+      "durationMs": 7553
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-geometry-and-sheets",
+  "title": "Episode 02 — Flat Tilings vs. Overlapping Covers",
+  "projectName": "Pentagonal Lattice Geometry",
+  "generatedAt": "2026-12-26T19:28:41.853Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 58.4,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 02 — Flat Tilings vs. Overlapping Covers",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "note",
+          "text": "Compare single-sheet flat squares (n=4) with two-sheet overlapping pentagons (n=5) and heptagons (n=7) at BFS radius 4."
+        },
+        {
+          "kind": "narration",
+          "text": "Let us turn off the cellular automaton overlay and compare polygons at radius four, starting with the familiar square."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Square (n=4, Radius 4): a single flat sheet with zero overlap.",
+          "imageRelPath": "screenshots/01-01-square-flat.webp",
+          "alt": "Square (n=4, Radius 4): a single flat sheet with zero overlap.",
+          "config": {
+            "label": "Square (n=4, Radius 4): a single flat sheet with zero overlap.",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#poly=square&r=4&cao=0&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#poly=square&r=4&cao=0&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "polyType": "square",
+              "radius": 4,
+              "caOverlay": false,
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "polyType": "square",
+                "radius": 4,
+                "caOverlay": false,
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Ninety-degree corners divide three hundred sixty evenly, so squares form a single flat sheet with zero overlap. Now switch to pentagons."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Regular Pentagon (n=5, Radius 4): two translucent overlapping sheets governed by Q(√5).",
+          "imageRelPath": "screenshots/02-02-pentagon-two-sheets.webp",
+          "alt": "Regular Pentagon (n=5, Radius 4): two translucent overlapping sheets governed by Q(√5).",
+          "config": {
+            "label": "Regular Pentagon (n=5, Radius 4): two translucent overlapping sheets governed by Q(√5).",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#r=4&cao=0&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#r=4&cao=0&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "radius": 4,
+              "caOverlay": false,
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "radius": 4,
+                "caOverlay": false,
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Pentagons need ten tiles and three full turns to close a vertex, creating two overlapping sheets. Isolating one sheet peels away half the tiles cleanly."
+        },
+        {
+          "kind": "screenshot",
+          "text": "With 'Show only selected sheet' enabled, half the pentagons peel away cleanly.",
+          "imageRelPath": "screenshots/03-03-pentagon-single-sheet.webp",
+          "alt": "With 'Show only selected sheet' enabled, half the pentagons peel away cleanly.",
+          "config": {
+            "label": "With 'Show only selected sheet' enabled, half the pentagons peel away cleanly.",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#r=4&cao=0&onlysel=1&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#r=4&cao=0&onlysel=1&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "radius": 4,
+              "caOverlay": false,
+              "onlySelSheet": true,
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "radius": 4,
+                "caOverlay": false,
+                "onlySelSheet": true,
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Coloring by BFS depth highlights concentric expansion shells across the covering graph.",
+          "imageRelPath": "screenshots/04-04-pentagon-depth.webp",
+          "alt": "Coloring by BFS depth highlights concentric expansion shells across the covering graph.",
+          "config": {
+            "label": "Coloring by BFS depth highlights concentric expansion shells across the covering graph.",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#r=4&cao=0&cm=depth&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#r=4&cao=0&cm=depth&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "radius": 4,
+              "caOverlay": false,
+              "colorMode": "depth",
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "radius": 4,
+                "caOverlay": false,
+                "colorMode": "depth",
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Push to the regular heptagon, and fourteen tiles are needed per vertex. Overlap explodes into a dense canopy of hundreds of tiles."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Regular Heptagon (n=7, Radius 4): k_close = 14 produces an explosive two-sheet overlapping canopy.",
+          "imageRelPath": "screenshots/05-05-heptagon-canopy.webp",
+          "alt": "Regular Heptagon (n=7, Radius 4): k_close = 14 produces an explosive two-sheet overlapping canopy.",
+          "config": {
+            "label": "Regular Heptagon (n=7, Radius 4): k_close = 14 produces an explosive two-sheet overlapping canopy.",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#poly=heptagon&r=4&cao=0&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#poly=heptagon&r=4&cao=0&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "polyType": "heptagon",
+              "radius": 4,
+              "caOverlay": false,
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "polyType": "heptagon",
+                "radius": 4,
+                "caOverlay": false,
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        }
+      ],
+      "durationMs": 10854
+    }
+  ]
+}

@@ -27,6 +27,7 @@ import { fileURLToPath } from 'node:url';
 
 import { DEFAULT_JOB_OPTS, deriveSeed, executeJob } from './runner.mjs';
 import { renderSnapshot, runPlaywrightSession } from './render.mjs';
+import { loadConfigInput, loadRecipesFile } from '../../../scripts/lib/experiment-cli-kit.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LAB_ROOT = path.resolve(__dirname, '..');
@@ -406,7 +407,44 @@ async function cmdRender(opts, outDir, quiet) {
   return 0;
 }
 
-async function cmdVerify(opts, quick, quiet) {
+const POLY_TO_N = {
+  triangle: 3,
+  square: 4,
+  pentagon: 5,
+  hexagon: 6,
+  heptagon: 7,
+  octagon: 8,
+  decagon: 10,
+  dodecagon: 12,
+};
+
+function mapEnvelopeParamsToJobOpts(params = {}, baseOpts = DEFAULT_JOB_OPTS) {
+  const out = { ...baseOpts };
+  if (params.polyType) {
+    if (params.polyType === 'pinwheel' || params.polyType === 'sierpinski') {
+      out.mode = params.polyType;
+    } else {
+      out.mode = 'ngon';
+      out.n = POLY_TO_N[params.polyType] ?? params.customN ?? out.n;
+    }
+  }
+  if (params.customN !== undefined) out.n = Number(params.customN);
+  if (params.radius !== undefined) out.radius = Number(params.radius);
+  if (params.caFamily !== undefined) out.caFamily = params.caFamily;
+  if (params.caLifeRule !== undefined) out.caRule = params.caLifeRule;
+  if (params.caNumStates !== undefined) out.caStates = Number(params.caNumStates);
+  if (params.caThreshold !== undefined) out.caThreshold = Number(params.caThreshold);
+  if (params.caSeedShape !== undefined) out.caSeedShape = params.caSeedShape;
+  if (params.caDensity !== undefined) {
+    const d = Number(params.caDensity);
+    out.caDensity = d > 1 ? d / 100 : d;
+    if (params.caSeedShape === undefined) out.caSeedShape = 'random';
+  }
+  if (params.seed !== undefined) out.seed = Number(params.seed);
+  return out;
+}
+
+async function cmdVerify(opts, quick, quiet, recipesPath) {
   const checks = [];
   const check = (name, ok, detail) => {
     checks.push({ name, ok, detail });
@@ -478,6 +516,31 @@ async function cmdVerify(opts, quick, quiet) {
     }
   }
 
+  // 5. Optional curated recipes catalog verification
+  if (recipesPath) {
+    const catalog = loadRecipesFile(recipesPath);
+    for (const r of catalog.recipes) {
+      const p = r.envelope?.params || {};
+      const isGeometryOnly = p.caOverlay === false;
+      const jobOpts = mapEnvelopeParamsToJobOpts(p, {
+        ...DEFAULT_JOB_OPTS,
+        engine: isGeometryOnly ? 'exact' : 'web',
+        tauMode: 'z2',
+        modules: isGeometryOnly ? ['bfs', 'holonomy'] : ['bfs', 'ca'],
+        steps: isGeometryOnly ? 0 : 20,
+        seed: Number(r.launchFlags?.seed ?? DEFAULT_JOB_OPTS.seed),
+      });
+      const a = executeJob(jobOpts, 0).summary;
+      const b = executeJob(jobOpts, 0).summary;
+      const ok = stripTime(a) === stripTime(b) && a.N > 0;
+      check(
+        `recipe:${r.id}`,
+        ok,
+        `n=${jobOpts.n} r=${jobOpts.radius} N=${a.N}${!isGeometryOnly ? ` pop=${a.caFinalPop}` : ''}`
+      );
+    }
+  }
+
   const allOk = checks.every((c) => c.ok);
   return allOk ? 0 : 1;
 }
@@ -526,6 +589,7 @@ async function main() {
         headless: { type: 'boolean', default: true },
         'no-headless': { type: 'boolean', default: false },
         timeout: { type: 'string' },
+        recipes: { type: 'string' },
         quick: { type: 'boolean', default: false },
         quiet: { type: 'boolean', default: false },
         help: { type: 'boolean', short: 'h', default: false },
@@ -546,7 +610,7 @@ async function main() {
     ? v['pinwheel-dims'].split(',').map((s) => Number.parseFloat(s))
     : DEFAULT_JOB_OPTS.pinwheelDims;
 
-  const opts = {
+  let opts = {
     ...DEFAULT_JOB_OPTS,
     engine: v.engine ?? DEFAULT_JOB_OPTS.engine,
     mode: v.mode ?? DEFAULT_JOB_OPTS.mode,
@@ -574,6 +638,11 @@ async function main() {
     timeout: parseIntOpt(v.timeout, 'timeout', 60000),
   };
 
+  if (v.config && sub === 'run') {
+    const loaded = loadConfigInput(v.config);
+    opts = mapEnvelopeParamsToJobOpts(loaded.params, opts);
+  }
+
   const format = v.format ?? 'jsonl';
   const outDir = v.out ? path.resolve(v.out) : path.join(LAB_ROOT, 'results', makeRunId(sub));
   const concurrency = v.concurrency ? parseIntOpt(v.concurrency, 'concurrency', 1) : undefined;
@@ -593,7 +662,7 @@ async function main() {
       code = await cmdRender(opts, outDir, v.quiet);
       break;
     case 'verify':
-      code = await cmdVerify(opts, v.quick, v.quiet);
+      code = await cmdVerify(opts, v.quick, v.quiet, v.recipes);
       break;
     default:
       console.error(`Unknown subcommand: ${sub}`);

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-bipartite-ping-pong",
+  "title": "Episode 03 — Bipartite Sheet Ping-Pong",
+  "projectName": "Pentagonal Lattice Geometry",
+  "generatedAt": "2026-12-26T19:28:49.633Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 48.76,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 03 — Bipartite Sheet Ping-Pong",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "note",
+          "text": "Run 3-state Parity (mod n) from a single origin seed on n=5, Radius 4 and observe 100% alternating sheet occupancy (s0 ↔ s1)."
+        },
+        {
+          "kind": "narration",
+          "text": "Because every edge of a pentagon flips orientation, the covering graph is strictly bipartite. A three-state parity rule makes that symmetry unmistakable."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Generation 0: single live origin tile on Sheet 0 (s0:1).",
+          "imageRelPath": "screenshots/01-01-parity-gen0.webp",
+          "alt": "Generation 0: single live origin tile on Sheet 0 (s0:1).",
+          "config": {
+            "label": "Generation 0: single live origin tile on Sheet 0 (s0:1).",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#r=4&caf=parity&cas=3&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#r=4&caf=parity&cas=3&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "radius": 4,
+              "caFamily": "parity",
+              "caNumStates": 3,
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "radius": 4,
+                "caFamily": "parity",
+                "caNumStates": 3,
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Step once: Sheet zero goes completely dark, and all five neighbors light up on Sheet one. Step again: twenty-three cells bloom back on Sheet zero."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Generation 4: all live cells occupy Sheet 0 (s0:184) while Sheet 1 is completely empty.",
+          "imageRelPath": "screenshots/02-02-parity-gen4-s0.webp",
+          "alt": "Generation 4: all live cells occupy Sheet 0 (s0:184) while Sheet 1 is completely empty.",
+          "config": {
+            "label": "Generation 4: all live cells occupy Sheet 0 (s0:184) while Sheet 1 is completely empty.",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#r=4&caf=parity&cas=3&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#r=4&caf=parity&cas=3&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "radius": 4,
+              "caFamily": "parity",
+              "caNumStates": 3,
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "radius": 4,
+                "caFamily": "parity",
+                "caNumStates": 3,
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Now isolate the selected sheet while stepping. The entire fractal kaleidoscope flashes between glowing symmetry and total darkness on every alternating tick."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Generation 5 with Sheet 0 isolated: all live cells jumped to Sheet 1 (s1:55), leaving Sheet 0 completely dark.",
+          "imageRelPath": "screenshots/03-03-isolated-dark-s1.webp",
+          "alt": "Generation 5 with Sheet 0 isolated: all live cells jumped to Sheet 1 (s1:55), leaving Sheet 0 completely dark.",
+          "config": {
+            "label": "Generation 5 with Sheet 0 isolated: all live cells jumped to Sheet 1 (s1:55), leaving Sheet 0 completely dark.",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#r=4&caf=parity&cas=3&onlysel=1&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#r=4&caf=parity&cas=3&onlysel=1&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "radius": 4,
+              "caFamily": "parity",
+              "caNumStates": 3,
+              "onlySelSheet": true,
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "radius": 4,
+                "caFamily": "parity",
+                "caNumStates": 3,
+                "onlySelSheet": true,
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Generation 6 with Sheet 0 isolated: live cells snap back onto Sheet 0 (s0:152) in a 3-color fractal wave.",
+          "imageRelPath": "screenshots/04-04-isolated-glow-s0.webp",
+          "alt": "Generation 6 with Sheet 0 isolated: live cells snap back onto Sheet 0 (s0:152) in a 3-color fractal wave.",
+          "config": {
+            "label": "Generation 6 with Sheet 0 isolated: live cells snap back onto Sheet 0 (s0:152) in a 3-color fractal wave.",
+            "experimentSlug": "pentagon",
+            "url": "../../../index.html#r=4&caf=parity&cas=3&onlysel=1&tlbl=0&elbl=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#r=4&caf=parity&cas=3&onlysel=1&tlbl=0&elbl=0",
+            "paramsDiff": {
+              "radius": 4,
+              "caFamily": "parity",
+              "caNumStates": 3,
+              "onlySelSheet": true,
+              "tileLabels": false,
+              "edgeLabels": false
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "pentagon",
+              "v": 1,
+              "params": {
+                "radius": 4,
+                "caFamily": "parity",
+                "caNumStates": 3,
+                "onlySelSheet": true,
+                "tileLabels": false,
+                "edgeLabels": false
+              }
+            }
+          }
+        }
+      ],
+      "durationMs": 7500
+    }
+  ]
+}
