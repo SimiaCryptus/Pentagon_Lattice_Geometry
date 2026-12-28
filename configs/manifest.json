@@ -1,0 +1,326 @@
+{
+  "$schema": "cognotik-math-configs-manifest/v1",
+  "experiment": "pentagon-lattice-geometry",
+  "dir": "pentagon",
+  "title": "Pentagonal Lattice Geometry",
+  "generatedAt": "2026-12-27T00:47:25.645Z",
+  "configs": [
+    {
+      "id": "period2-baseline",
+      "title": "Pentagonal Life Period-2 Baseline (B2/S23)",
+      "description": "A 30% random fill on the R=4 pentagon double cover prunes down to crisp period-2 blinkers spanning both orientation sheets.",
+      "tags": [
+        "periodic-oscillator",
+        "P1"
+      ],
+      "preset": null,
+      "params": {
+        "polyType": "pentagon",
+        "radius": 4,
+        "caOverlay": true,
+        "caFamily": "life",
+        "caLifeRule": "B2/S23",
+        "caDensity": 30
+      },
+      "paramsDiff": {
+        "radius": 4
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "seed": 20250101,
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "pentagon",
+        "v": 1,
+        "params": {
+          "radius": 4
+        }
+      },
+      "urlSuffix": "#r=4",
+      "autoplaySuffix": "?autoplay=1#r=4",
+      "render": "configs/renders/period2-baseline.webp",
+      "hash": "6cda84a5f849",
+      "metrics": {
+        "N": 284,
+        "caFinalPop": 12,
+        "caFinalDensity": 0.042,
+        "caPeriod": 2,
+        "telemetry": "gen 8 · pop 0",
+        "canvas": "1280x800",
+        "renderMs": 2951,
+        "consoleErrors": 2
+      },
+      "renderedAt": "2026-12-27T00:47:07.611Z"
+    },
+    {
+      "id": "heptagon-double-cover",
+      "title": "Heptagonal Fractional-Cover Growth (n=7)",
+      "description": "With interior angle deficit forcing k_close=14, the n=7 Z2 orientation cover expands to 330 overlapping tiles across two sheets with super-planar growth.",
+      "tags": [
+        "super-planar-cover",
+        "P2"
+      ],
+      "preset": null,
+      "params": {
+        "polyType": "heptagon",
+        "radius": 4,
+        "caOverlay": false,
+        "colorMode": "sheet"
+      },
+      "paramsDiff": {
+        "polyType": "heptagon",
+        "radius": 4,
+        "caOverlay": false
+      },
+      "launch": {
+        "autoplay": false,
+        "hud": "min",
+        "seed": 20250101,
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "pentagon",
+        "v": 1,
+        "params": {
+          "polyType": "heptagon",
+          "radius": 4,
+          "caOverlay": false
+        }
+      },
+      "urlSuffix": "#poly=heptagon&r=4&cao=0",
+      "autoplaySuffix": "?autoplay=1#poly=heptagon&r=4&cao=0",
+      "render": "configs/renders/heptagon-double-cover.webp",
+      "hash": "af117e45098f",
+      "metrics": {
+        "N": 330,
+        "vertexLoopLength": 14,
+        "dEffLocal": 2.969,
+        "telemetry": "gen 0 · pop 1",
+        "canvas": "1280x800",
+        "renderMs": 4352,
+        "consoleErrors": 2
+      },
+      "renderedAt": "2026-12-27T00:47:12.651Z"
+    },
+    {
+      "id": "bipartite-ping-pong",
+      "title": "Bipartite Sheet Ping-Pong (Mod-3 Parity)",
+      "description": "Because every edge of an odd n-gon flips orientation, a single-origin parity wave teleports 100% between Sheet 0 and Sheet 1 on alternating ticks.",
+      "tags": [
+        "bipartite-linear-wave",
+        "P3"
+      ],
+      "preset": null,
+      "params": {
+        "polyType": "pentagon",
+        "radius": 4,
+        "caOverlay": true,
+        "caFamily": "parity",
+        "caNumStates": 3,
+        "caSeedShape": "single"
+      },
+      "paramsDiff": {
+        "radius": 4,
+        "caFamily": "parity",
+        "caNumStates": 3
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "seed": 20250101,
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "pentagon",
+        "v": 1,
+        "params": {
+          "radius": 4,
+          "caFamily": "parity",
+          "caNumStates": 3
+        }
+      },
+      "urlSuffix": "#r=4&caf=parity&cas=3",
+      "autoplaySuffix": "?autoplay=1#r=4&caf=parity&cas=3",
+      "render": "configs/renders/bipartite-ping-pong.webp",
+      "hash": "7b00ab141d77",
+      "metrics": {
+        "caFinalPop": 136,
+        "caFinalEntropy": 1.478,
+        "caSheetAsymmetry": 1,
+        "telemetry": "gen 8 · pop 169",
+        "canvas": "1280x800",
+        "renderMs": 2803,
+        "consoleErrors": 2
+      },
+      "renderedAt": "2026-12-27T00:47:15.494Z"
+    },
+    {
+      "id": "pentagonal-life-ecology",
+      "title": "Degree-Adapted Pentagonal Life (B2/S12)",
+      "description": "Where Conway's B3/S23 collapses to extinction on degree-5 pentagons, lowering thresholds to B2/S12 sustains a thriving period-4 ecology.",
+      "tags": [
+        "thriving-ecology",
+        "P4"
+      ],
+      "preset": null,
+      "params": {
+        "polyType": "pentagon",
+        "radius": 4,
+        "caOverlay": true,
+        "caFamily": "life",
+        "caLifeRule": "B2/S12",
+        "caDensity": 30
+      },
+      "paramsDiff": {
+        "radius": 4,
+        "caLifeRule": "B2/S12"
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "seed": 20250101,
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "pentagon",
+        "v": 1,
+        "params": {
+          "radius": 4,
+          "caLifeRule": "B2/S12"
+        }
+      },
+      "urlSuffix": "#r=4&car=B2%2FS12",
+      "autoplaySuffix": "?autoplay=1#r=4&car=B2%2FS12",
+      "render": "configs/renders/pentagonal-life-ecology.webp",
+      "hash": "ca298f23c528",
+      "metrics": {
+        "caFinalPop": 56,
+        "caFinalDensity": 0.197,
+        "caFinalEntropy": 0.716,
+        "caPeriod": 4,
+        "telemetry": "gen 8 · pop 0",
+        "canvas": "1280x800",
+        "renderMs": 2751,
+        "consoleErrors": 2
+      },
+      "renderedAt": "2026-12-27T00:47:18.945Z"
+    },
+    {
+      "id": "excitable-gh-waves",
+      "title": "Greenberg-Hastings Excitable Waves (4-State Cyclic)",
+      "description": "Four-state cyclic excitable dynamics self-organize into 100%-active period-4 traveling waves circulating around pentagonal loops and across both sheets.",
+      "tags": [
+        "excitable-traveling-waves",
+        "P5"
+      ],
+      "preset": null,
+      "params": {
+        "polyType": "pentagon",
+        "radius": 4,
+        "caOverlay": true,
+        "caFamily": "cyclic",
+        "caNumStates": 4,
+        "caThreshold": 1,
+        "caDensity": 50
+      },
+      "paramsDiff": {
+        "radius": 4,
+        "caFamily": "cyclic",
+        "caNumStates": 4,
+        "caDensity": 50
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "seed": 20250101,
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "pentagon",
+        "v": 1,
+        "params": {
+          "radius": 4,
+          "caFamily": "cyclic",
+          "caNumStates": 4,
+          "caDensity": 50
+        }
+      },
+      "urlSuffix": "#r=4&caf=cyclic&cas=4&cadens=50",
+      "autoplaySuffix": "?autoplay=1#r=4&caf=cyclic&cas=4&cadens=50",
+      "render": "configs/renders/excitable-gh-waves.webp",
+      "hash": "d0a3ed77f54d",
+      "metrics": {
+        "caFinalPop": 249,
+        "caFinalEntropy": 1.826,
+        "caFinalActivity": 1,
+        "caPeriod": 4,
+        "telemetry": "gen 8 · pop 303",
+        "canvas": "1280x800",
+        "renderMs": 2740,
+        "consoleErrors": 2
+      },
+      "renderedAt": "2026-12-27T00:47:22.382Z"
+    },
+    {
+      "id": "sheetflow-detector",
+      "title": "Sheet-Flow Topological Detector (Odd vs. Even n)",
+      "description": "Completely frozen on even-n flat tilings (s=0), sheetflow comes alive as a period-4 asymmetric clock on odd-n Z2 double covers where Sheet-1 tiles pump Sheet-0.",
+      "tags": [
+        "topology-coupled-clock",
+        "P6"
+      ],
+      "preset": null,
+      "params": {
+        "polyType": "pentagon",
+        "radius": 4,
+        "caOverlay": true,
+        "caFamily": "sheetflow",
+        "caNumStates": 4,
+        "caDensity": 30
+      },
+      "paramsDiff": {
+        "radius": 4,
+        "caFamily": "sheetflow",
+        "caNumStates": 4
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "seed": 20250101,
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "pentagon",
+        "v": 1,
+        "params": {
+          "radius": 4,
+          "caFamily": "sheetflow",
+          "caNumStates": 4
+        }
+      },
+      "urlSuffix": "#r=4&caf=sheetflow&cas=4",
+      "autoplaySuffix": "?autoplay=1#r=4&caf=sheetflow&cas=4",
+      "render": "configs/renders/sheetflow-detector.webp",
+      "hash": "cd72b865d132",
+      "metrics": {
+        "caFinalPop": 140,
+        "caFinalActivity": 0.31,
+        "caSheetAsymmetry": 0.686,
+        "caPeriod": 4,
+        "telemetry": "gen 7 · pop 1",
+        "canvas": "1280x800",
+        "renderMs": 2569,
+        "consoleErrors": 2
+      },
+      "renderedAt": "2026-12-27T00:47:25.641Z"
+    }
+  ]
+}
